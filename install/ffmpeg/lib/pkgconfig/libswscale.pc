@@ -1,0 +1,14 @@
+prefix=/home/topeet/Project/项目2/install/ffmpeg
+exec_prefix=${prefix}
+libdir=/home/topeet/Project/项目2/install/ffmpeg/lib
+includedir=/home/topeet/Project/项目2/install/ffmpeg/include
+
+Name: libswscale
+Description: FFmpeg image rescaling library
+Version: 9.3.100
+Requires: 
+Requires.private: libavutil >= 60.23.100
+Conflicts:
+Libs: -L${libdir}  -lswscale 
+Libs.private: -lm -latomic
+Cflags: -I${includedir}

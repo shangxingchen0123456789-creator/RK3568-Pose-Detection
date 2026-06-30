@@ -1,0 +1,35 @@
+# Local editor settings
+.vscode/
+.idea/
+
+# CMake and local build output
+build/
+**/build/
+cmake-build-*/
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+compile_commands.json
+Makefile
+
+# Object files and local build byproducts
+*.o
+*.obj
+*.d
+*.gcda
+*.gcno
+*.gcov
+
+# Logs, caches, and temporary files
+*.log
+*.tmp
+*.temp
+*.bak
+*.swp
+*.swo
+core
+core.*
+
+# OS files
+Thumbs.db
+.DS_Store

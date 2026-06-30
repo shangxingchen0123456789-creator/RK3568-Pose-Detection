@@ -1,0 +1,2918 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<!-- Created by GNU Texinfo 6.7, http://www.gnu.org/software/texinfo/ -->
+  <head>
+    <meta charset="utf-8">
+    <title>
+      drawvg - Language Reference
+    </title>
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <link rel="stylesheet" type="text/css" href="bootstrap.min.css">
+    <link rel="stylesheet" type="text/css" href="style.min.css">
+  </head>
+  <body>
+    <div class="container">
+      <h1>
+      drawvg - Language Reference
+      </h1>
+<div align="center">
+</div>
+
+
+<a name="SEC_Top"></a>
+
+<span id="SEC_Contents"></span>
+<h2 class="contents-heading">Table of Contents</h2>
+
+<div class="contents">
+
+<ul class="no-bullet">
+  <li><a id="toc-Introduction" href="#Introduction">1 Introduction</a></li>
+  <li><a id="toc-Syntax" href="#Syntax">2 Syntax</a>
+  <ul class="no-bullet">
+    <li><a id="toc-Structure" href="#Structure">2.1 Structure</a></li>
+    <li><a id="toc-Comments" href="#Comments">2.2 Comments</a></li>
+    <li><a id="toc-Commands" href="#Commands">2.3 Commands</a>
+    <ul class="no-bullet">
+      <li><a id="toc-Single_002dLetter-Aliases" href="#Single_002dLetter-Aliases">2.3.1 Single-Letter Aliases</a></li>
+      <li><a id="toc-Implicit-Commands" href="#Implicit-Commands">2.3.2 Implicit Commands</a></li>
+    </ul></li>
+    <li><a id="toc-Arguments" href="#Arguments">2.4 Arguments</a>
+    <ul class="no-bullet">
+      <li><a id="toc-Number-Literals" href="#Number-Literals">2.4.1 Number Literals</a></li>
+      <li><a id="toc-Expressions" href="#Expressions">2.4.2 Expressions</a></li>
+      <li><a id="toc-Variable-Names" href="#Variable-Names">2.4.3 Variable Names</a></li>
+      <li><a id="toc-Colors-1" href="#Colors-1">2.4.4 Colors</a></li>
+      <li><a id="toc-Constants" href="#Constants">2.4.5 Constants</a></li>
+    </ul></li>
+  </ul></li>
+  <li><a id="toc-Guide" href="#Guide">3 Guide</a>
+  <ul class="no-bullet">
+    <li><a id="toc-Paths" href="#Paths">3.1 Paths</a>
+    <ul class="no-bullet">
+      <li><a id="toc-Current-Point" href="#Current-Point">3.1.1 Current Point</a></li>
+      <li><a id="toc-Defining-a-Shape" href="#Defining-a-Shape">3.1.2 Defining a Shape</a></li>
+      <li><a id="toc-Fill" href="#Fill">3.1.3 Fill</a></li>
+      <li><a id="toc-Stroke" href="#Stroke">3.1.4 Stroke</a></li>
+      <li><a id="toc-Clip" href="#Clip">3.1.5 Clip</a></li>
+      <li><a id="toc-Preserving-Paths" href="#Preserving-Paths">3.1.6 Preserving Paths</a></li>
+    </ul></li>
+    <li><a id="toc-Variables" href="#Variables">3.2 Variables</a>
+    <ul class="no-bullet">
+      <li><a id="toc-User-Variables-1" href="#User-Variables-1">3.2.1 User Variables</a></li>
+    </ul></li>
+    <li><a id="toc-Patterns" href="#Patterns">3.3 Patterns</a>
+    <ul class="no-bullet">
+      <li><a id="toc-Gradients" href="#Gradients">3.3.1 Gradients</a></li>
+      <li><a id="toc-Variables-1" href="#Variables-1">3.3.2 Variables</a></li>
+    </ul></li>
+    <li><a id="toc-Transformations" href="#Transformations">3.4 Transformations</a></li>
+    <li><a id="toc-State-Stack-1" href="#State-Stack-1">3.5 State Stack</a></li>
+    <li><a id="toc-Frame-Metadata-1" href="#Frame-Metadata-1">3.6 Frame Metadata</a></li>
+    <li><a id="toc-if-_002f-repeat-Statements" href="#if-_002f-repeat-Statements">3.7 <code>if</code> / <code>repeat</code> Statements</a>
+    <ul class="no-bullet">
+      <li><a id="toc-Comparison-and-Logical-Operators" href="#Comparison-and-Logical-Operators">3.7.1 Comparison and Logical Operators</a></li>
+      <li><a id="toc-Early-Exit" href="#Early-Exit">3.7.2 Early Exit</a></li>
+    </ul></li>
+    <li><a id="toc-Procedures-1" href="#Procedures-1">3.8 Procedures</a></li>
+    <li><a id="toc-Functions-in-Expressions" href="#Functions-in-Expressions">3.9 Functions in Expressions</a>
+    <ul class="no-bullet">
+      <li><a id="toc-Function-p" href="#Function-p">3.9.1 Function <code>p</code></a></li>
+      <li><a id="toc-Function-pathlen" href="#Function-pathlen">3.9.2 Function <code>pathlen</code></a></li>
+      <li><a id="toc-Function-randomg" href="#Function-randomg">3.9.3 Function <code>randomg</code></a></li>
+    </ul></li>
+    <li><a id="toc-Tracing-with-print" href="#Tracing-with-print">3.10 Tracing with <code>print</code></a>
+    <ul class="no-bullet">
+      <li><a id="toc-Function-print" href="#Function-print">3.10.1 Function print</a></li>
+      <li><a id="toc-Command-print-1" href="#Command-print-1">3.10.2 Command <code>print</code></a></li>
+    </ul></li>
+  </ul></li>
+  <li><a id="toc-Commands-1" href="#Commands-1">4 Commands</a>
+  <ul class="no-bullet">
+    <li><a id="toc-arc" href="#arc">4.1 <code>arc</code></a></li>
+    <li><a id="toc-arcn" href="#arcn">4.2 <code>arcn</code></a></li>
+    <li><a id="toc-break" href="#break">4.3 <code>break</code></a></li>
+    <li><a id="toc-call" href="#call">4.4 <code>call</code></a></li>
+    <li><a id="toc-circle" href="#circle">4.5 <code>circle</code></a></li>
+    <li><a id="toc-clip_002c-eoclip" href="#clip_002c-eoclip">4.6 <code>clip</code>, <code>eoclip</code></a></li>
+    <li><a id="toc-Z_002c-z_002c-closepath" href="#Z_002c-z_002c-closepath">4.7 <code>Z</code>, <code>z</code>, <code>closepath</code></a></li>
+    <li><a id="toc-colorstop" href="#colorstop">4.8 <code>colorstop</code></a></li>
+    <li><a id="toc-C_002c-curveto" href="#C_002c-curveto">4.9 <code>C</code>, <code>curveto</code></a></li>
+    <li><a id="toc-c_002c-rcurveto" href="#c_002c-rcurveto">4.10 <code>c</code>, <code>rcurveto</code></a></li>
+    <li><a id="toc-defhsla" href="#defhsla">4.11 <code>defhsla</code></a></li>
+    <li><a id="toc-defrgba" href="#defrgba">4.12 <code>defrgba</code></a></li>
+    <li><a id="toc-ellipse" href="#ellipse">4.13 <code>ellipse</code></a></li>
+    <li><a id="toc-fill_002c-eofill" href="#fill_002c-eofill">4.14 <code>fill</code>, <code>eofill</code></a></li>
+    <li><a id="toc-getmetadata" href="#getmetadata">4.15 <code>getmetadata</code></a></li>
+    <li><a id="toc-H_002c-h" href="#H_002c-h">4.16 <code>H</code>, <code>h</code></a></li>
+    <li><a id="toc-if" href="#if">4.17 <code>if</code></a></li>
+    <li><a id="toc-lineargrad" href="#lineargrad">4.18 <code>lineargrad</code></a></li>
+    <li><a id="toc-L_002c-lineto" href="#L_002c-lineto">4.19 <code>L</code>, <code>lineto</code></a></li>
+    <li><a id="toc-l_002c-rlineto" href="#l_002c-rlineto">4.20 <code>l</code>, <code>rlineto</code></a></li>
+    <li><a id="toc-M_002c-moveto" href="#M_002c-moveto">4.21 <code>M</code>, <code>moveto</code></a></li>
+    <li><a id="toc-m_002c-rmoveto" href="#m_002c-rmoveto">4.22 <code>m</code>, <code>rmoveto</code></a></li>
+    <li><a id="toc-newpath" href="#newpath">4.23 <code>newpath</code></a></li>
+    <li><a id="toc-preserve" href="#preserve">4.24 <code>preserve</code></a></li>
+    <li><a id="toc-print" href="#print">4.25 <code>print</code></a></li>
+    <li><a id="toc-proc" href="#proc">4.26 <code>proc</code></a></li>
+    <li><a id="toc-Q" href="#Q">4.27 <code>Q</code></a></li>
+    <li><a id="toc-q" href="#q">4.28 <code>q</code></a></li>
+    <li><a id="toc-radialgrad" href="#radialgrad">4.29 <code>radialgrad</code></a></li>
+    <li><a id="toc-rect" href="#rect">4.30 <code>rect</code></a></li>
+    <li><a id="toc-repeat" href="#repeat">4.31 <code>repeat</code></a></li>
+    <li><a id="toc-resetclip" href="#resetclip">4.32 <code>resetclip</code></a></li>
+    <li><a id="toc-resetdash" href="#resetdash">4.33 <code>resetdash</code></a></li>
+    <li><a id="toc-resetmatrix" href="#resetmatrix">4.34 <code>resetmatrix</code></a></li>
+    <li><a id="toc-restore" href="#restore">4.35 <code>restore</code></a></li>
+    <li><a id="toc-rotate" href="#rotate">4.36 <code>rotate</code></a></li>
+    <li><a id="toc-roundedrect" href="#roundedrect">4.37 <code>roundedrect</code></a></li>
+    <li><a id="toc-save" href="#save">4.38 <code>save</code></a></li>
+    <li><a id="toc-scale" href="#scale">4.39 <code>scale</code></a></li>
+    <li><a id="toc-scalexy" href="#scalexy">4.40 <code>scalexy</code></a></li>
+    <li><a id="toc-setcolor" href="#setcolor">4.41 <code>setcolor</code></a></li>
+    <li><a id="toc-setdash" href="#setdash">4.42 <code>setdash</code></a></li>
+    <li><a id="toc-setdashoffset" href="#setdashoffset">4.43 <code>setdashoffset</code></a></li>
+    <li><a id="toc-sethsla" href="#sethsla">4.44 <code>sethsla</code></a></li>
+    <li><a id="toc-setlinecap" href="#setlinecap">4.45 <code>setlinecap</code></a></li>
+    <li><a id="toc-setlinejoin" href="#setlinejoin">4.46 <code>setlinejoin</code></a></li>
+    <li><a id="toc-setlinewidth" href="#setlinewidth">4.47 <code>setlinewidth</code></a></li>
+    <li><a id="toc-setrgba" href="#setrgba">4.48 <code>setrgba</code></a></li>
+    <li><a id="toc-setvar" href="#setvar">4.49 <code>setvar</code></a></li>
+    <li><a id="toc-stroke" href="#stroke">4.50 <code>stroke</code></a></li>
+    <li><a id="toc-S_002c-s" href="#S_002c-s">4.51 <code>S</code>, <code>s</code></a></li>
+    <li><a id="toc-translate" href="#translate">4.52 <code>translate</code></a></li>
+    <li><a id="toc-T_002c-t" href="#T_002c-t">4.53 <code>T</code>, <code>t</code></a></li>
+    <li><a id="toc-V_002c-v" href="#V_002c-v">4.54 <code>V</code>, <code>v</code></a></li>
+  </ul></li>
+</ul>
+</div>
+
+
+
+
+<a name="Introduction"></a>
+<h2 class="chapter">1 Introduction<span class="pull-right"><a class="anchor hidden-xs" href="#Introduction" aria-hidden="true">#</a> <a class="anchor hidden-xs"href="#toc-Introduction" aria-hidden="true">TOC</a></span></h2>
+
+<p>drawvg (<em>draw vector graphics</em>) is a language to draw
+two-dimensional graphics on top of video frames. It is not intended to
+be used as a general-purpose language. Since its scope is limited, it
+prioritizes being concise and easy to use.
+</p>
+<p>For example, using the
+<a href="https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API">Canvas
+API</a> we can render a triangle running this code in a Web browser:
+</p>
+<div class="example">
+<pre class="example">const canvas = document.getElementById(&quot;canvas&quot;);
+const ctx = canvas.getContext(&quot;2d&quot;);
+
+ctx.beginPath();
+ctx.moveTo(125, 50);
+ctx.lineTo(100, 100);
+ctx.lineTo(150, 100);
+ctx.closePath();
+ctx.stroke();
+</pre></div>
+
+<p>The same triangle can be written with this drawvg script:
+</p>
+<div class="example">
+<pre class="example">moveto 125 50
+lineto 100 100 150 100
+closepath
+stroke
+</pre></div>
+
+<p>It can be shortened using the aliases for <a href="#cmd_005fmoveto"><code>moveto</code></a>, <a href="#cmd_005flineto"><code>lineto</code></a>,
+and <a href="#cmd_005fclosepath"><code>closepath</code></a>:
+</p>
+<div class="example">
+<pre class="example">M 125 50
+L 100 100 150 100
+Z
+stroke
+</pre></div>
+
+<p>Both newlines (<code>U+000A</code>) and spaces (<code>U+0020</code>) can be used
+interchangeably as delimiters, so multiple commands can appear on the
+same line:
+</p>
+<div class="example">
+<pre class="example">M 125 50 L 100 100 150 100 Z
+stroke
+</pre></div>
+
+
+<p>Finally, drawvg can use <a href="ffmpeg-utils.html#Expression-Evaluation">(ffmpeg-utils)FFmpeg expressions</a> and frame metadata in command arguments. In
+this example, we are using the variables <var>w</var> (frame width) and <var>h</var>
+(frame height) to create a circle in the middle of the frame.
+</p>
+<div class="example">
+<pre class="example">circle (w / 2) (h / 2) (w / 3)
+stroke
+</pre></div>
+
+<p>Many commands are a direct equivalent to a function in the
+<a href="https://www.cairographics.org/">Cairo graphics library</a>. For such
+commands, the reference below provides a link to the related Cairo
+documentation.
+</p>
+<a name="Syntax"></a>
+<h2 class="chapter">2 Syntax<span class="pull-right"><a class="anchor hidden-xs" href="#Syntax" aria-hidden="true">#</a> <a class="anchor hidden-xs"href="#toc-Syntax" aria-hidden="true">TOC</a></span></h2>
+
+
+<p>The syntax is heavily inspired by languages like
+<a href="https://imagemagick.org/script/magick-vector-graphics.php">Magick
+Vector Graphics</a>, or <a href="https://developer.mozilla.org/en-US/docs/Web/SVG/Reference/Element/path">SVG&rsquo;s <code>&lt;path&gt;</code></a>. Many command names are taken from
+<a href="https://en.wikipedia.org/wiki/PostScript">PostScript</a>.
+</p>
+<a name="Structure"></a>
+<h3 class="section">2.1 Structure<span class="pull-right"><a class="anchor hidden-xs" href="#Structure" aria-hidden="true">#</a> <a class="anchor hidden-xs"href="#toc-Structure" aria-hidden="true">TOC</a></span></h3>
+
+<p>A drawvg script consists of a series of commands to describe 2D
+graphics.
+</p>
+<p>A command is an identifier (like <a href="#cmd_005fsetcolor"><code>setcolor</code></a> or <a href="#cmd_005flineto"><code>lineto</code></a>)
+followed by its arguments. Each item in the code (command name,
+arguments, etc.) is separated by any of the following characters:
+</p>
+<ul>
+<li> Space (<code>' '</code>)
+</li><li> Comma (<code>','</code>)
+</li><li> Newline (<code>'\n'</code>)
+</li><li> Tabs (<code>'\t'</code>)
+</li><li> Return (<code>'\r'</code>)
+</li></ul>
+
+<p>The beginning of the item indicates how it will be interpreted:
+</p>
+<dl compact="compact">
+<dt><span class="roman"><code>//</code></span></dt>
+<dd><p>Comment
+</p></dd>
+<dt><span class="roman"><code>0</code>, &hellip;, <code>9</code>, <code>+</code>, <code>-</code></span></dt>
+<dd><p>Number literal
+</p></dd>
+<dt><span class="roman"><code>(</code></span></dt>
+<dd><p>Expression
+</p></dd>
+<dt><span class="roman"><code>{</code>, <code>}</code></span></dt>
+<dd><p>Block delimiters
+</p></dd>
+<dt><span class="roman">Anything else</span></dt>
+<dd><p>Name of a command, a color, etc.
+</p></dd>
+</dl>
+
+<a name="Comments"></a>
+<h3 class="section">2.2 Comments<span class="pull-right"><a class="anchor hidden-xs" href="#Comments" aria-hidden="true">#</a> <a class="anchor hidden-xs"href="#toc-Comments" aria-hidden="true">TOC</a></span></h3>
+
+<p>Comments start with two slashes (<code>//</code>), and stop at the end of the
+line (either a <code>\n</code>, or the end of the script).
+</p>
+<div class="example">
+<pre class="example">circle 100 100 50 // this is ignored
+fill
+
+// this is also ignored
+</pre></div>
+
+<p><code>//</code> must appear after a space, or at the beginning of the line. If
+<code>//</code> is preceded by any non-blank character, the parser will
+consider <code>//</code> as part of the previous item.
+</p>
+<p>For example, in this script:
+</p>
+<div class="example">
+<pre class="example">circle 10 10 50// something
+</pre></div>
+
+<p>The parser throws an error because it tries to parse <code>50//</code> as a
+number literal.
+</p>
+<a name="Commands"></a>
+<h3 class="section">2.3 Commands<span class="pull-right"><a class="anchor hidden-xs" href="#Commands" aria-hidden="true">#</a> <a class="anchor hidden-xs"href="#toc-Commands" aria-hidden="true">TOC</a></span></h3>
+
+<p>The way commands are parsed is inspired by <a href="https://developer.mozilla.org/en-US/docs/Web/SVG/Reference/Element/path">SVG&rsquo;s <code>&lt;path&gt;</code></a>:
+</p>
+<ul>
+<li> Every command in the script starts with its name, and it is followed by
+zero or more arguments.
+
+</li><li> There are no explicit delimiters between commands or arguments.
+
+<p>Most programming languages expect characters like parenthesis, commas,
+or semicolons, to separate items. For example:
+</p>
+<div class="example">
+<pre class="example">moveto(10, 10); lineto(20, 30);
+</pre></div>
+
+<p>The equivalent in drawvg is:
+</p>
+<div class="example">
+<pre class="example">moveto 10 10 lineto 20 30
+</pre></div>
+
+</li><li> If the command has no arguments (like <a href="#cmd_005fclosepath"><code>closepath</code></a> or
+<a href="#cmd_005fstroke"><code>stroke</code></a>), the next command starts at the next item.
+
+</li></ul>
+
+<table class="cartouche" border="1"><tr><td>
+<p>In the next script there are 4 different commands:
+</p>
+<div class="example">
+<pre class="example">newpath rect 10 20 30 40 setcolor teal fill
+</pre></div>
+
+<ol>
+<li> <a href="#cmd_005fnewpath"><code>newpath</code></a> requires no arguments.
+
+</li><li> <a href="#cmd_005frect"><code>rect</code></a> requires 4 arguments, so it takes the next 4 numbers.
+
+</li><li> <a href="#cmd_005fsetcolor"><code>setcolor</code></a> requires 1 argument, so it takes the word <code>teal</code>.
+
+</li><li> <a href="#cmd_005ffill"><code>fill</code></a> requires no arguments.
+</li></ol>
+
+</td></tr></table>
+
+<a name="Single_002dLetter-Aliases"></a>
+<h4 class="subsection">2.3.1 Single-Letter Aliases<span class="pull-right"><a class="anchor hidden-xs" href="#Single_002dLetter-Aliases" aria-hidden="true">#</a> <a class="anchor hidden-xs"href="#toc-Single_002dLetter-Aliases" aria-hidden="true">TOC</a></span></h4>
+
+<p>Most commands in <a href="https://developer.mozilla.org/en-US/docs/Web/SVG/Reference/Element/path">SVG&rsquo;s <code>&lt;path&gt;</code></a> are also present in drawvg. For some of them,
+there is an alias to a longer name:
+</p>
+<ul>
+<li> <a href="#cmd_005fcurveto"><code>curveto</code></a> for <a href="#cmd_005fC"><code>C</code></a>.
+</li><li> <a href="#cmd_005frcurveto"><code>rcurveto</code></a> for <a href="#cmd_005fc"><code>c</code></a>.
+</li><li> <a href="#cmd_005flineto"><code>lineto</code></a> for <a href="#cmd_005fL"><code>L</code></a>.
+</li><li> <a href="#cmd_005frlineto"><code>rlineto</code></a> for <a href="#cmd_005fl"><code>l</code></a>.
+</li><li> <a href="#cmd_005fmoveto"><code>moveto</code></a> for <a href="#cmd_005fM"><code>M</code></a>.
+</li><li> <a href="#cmd_005frmoveto"><code>rmoveto</code></a> for <a href="#cmd_005fm"><code>m</code></a>.
+</li><li> <a href="#cmd_005fclosepath"><code>closepath</code></a> for <a href="#cmd_005fZ"><code>Z</code></a>, <a href="#cmd_005fz"><code>z</code></a>.
+</li></ul>
+
+<p>Other commands only exist in a single-letter form:
+</p>
+<ul>
+<li> <a href="#cmd_005fH"><code>H</code></a>, <a href="#cmd_005fh"><code>h</code></a>
+</li><li> <a href="#cmd_005fQ"><code>Q</code></a>, <a href="#cmd_005fq"><code>q</code></a>
+</li><li> <a href="#cmd_005fS"><code>S</code></a>, <a href="#cmd_005fs"><code>s</code></a>
+</li><li> <a href="#cmd_005fV"><code>V</code></a>, <a href="#cmd_005fv"><code>v</code></a>
+</li><li> <a href="#cmd_005fT"><code>T</code></a>, <a href="#cmd_005ft"><code>t</code></a>
+</li></ul>
+
+<p>This makes it possible to use a path in SVG to create the same shape in
+a drawvg script.
+</p>
+<span id="implicit-commands"></span><a name="Implicit-Commands"></a>
+<h4 class="subsection">2.3.2 Implicit Commands<span class="pull-right"><a class="anchor hidden-xs" href="#Implicit-Commands" aria-hidden="true">#</a> <a class="anchor hidden-xs"href="#toc-Implicit-Commands" aria-hidden="true">TOC</a></span></h4>
+
+<p>For many commands, the name can be omitted when it is used multiple
+times in successive calls.
+</p>
+<p>In the reference below, these commands has a <em>Can be Implicit</em> note
+in their signature.
+</p>
+<table class="cartouche" border="1"><tr><td>
+<p>For example, in this script:
+</p>
+<div class="example">
+<pre class="example">M 50 50
+l 10 10
+l 10 -10
+l 10 10
+l 10 -10
+l 10 10
+stroke
+</pre></div>
+
+<p>After the first call to <a href="#cmd_005fl"><code>l</code></a> (alias to <a href="#cmd_005frlineto"><code>rlineto</code></a>), the command
+can be executed without the name, so it can be written as:
+</p>
+<div class="example">
+<pre class="example">M 50 50
+l 10 10 10 -10 10 10 10 -10 10 10
+stroke
+</pre></div>
+
+</td></tr></table>
+
+<p>To reuse the same command (<a href="#cmd_005fl"><code>l</code></a>, in the previous example), the
+parser checks if the item after the last argument is a numeric value,
+like a number literal or a FFmpeg expression.
+</p>
+<table class="cartouche" border="1"><tr><td>
+<p>In this example:
+</p>
+<div class="example">
+<pre class="example">l 10 20 30 40 stroke
+</pre></div>
+
+<p><a href="#cmd_005fl"><code>l</code></a> requires 2 arguments, and can be implicit, so the parser
+performs this operation:
+</p>
+<ol>
+<li> Takes the two next items (<code>10</code> and <code>20</code>) and emits the first
+instruction.
+
+</li><li> Checks if the item after <code>20</code> is a numeric value. Since it is
+<code>30</code>, it takes <code>30</code> and <code>40</code> and emits the second
+instruction (<code>l 30 40</code>).
+
+</li><li> Checks if the next item after <code>40</code> is a numeric value, but it is a
+command (<a href="#cmd_005fstroke"><code>stroke</code></a>), so it stops reusing <a href="#cmd_005fl"><code>l</code></a>.
+
+</li></ol>
+
+</td></tr></table>
+
+<p>This is another feature taken from <a href="https://developer.mozilla.org/en-US/docs/Web/SVG/Reference/Element/path">SVG&rsquo;s <code>&lt;path&gt;</code></a>. An important difference with
+SVG is that the separator between items is always required. In SVG, it can be
+omitted in some cases. For example, the expression <code>m1-2</code> is equivalent to
+<code>m 1 -2</code> in SVG, but a syntax error in drawvg.
+</p>
+<a name="Arguments"></a>
+<h3 class="section">2.4 Arguments<span class="pull-right"><a class="anchor hidden-xs" href="#Arguments" aria-hidden="true">#</a> <a class="anchor hidden-xs"href="#toc-Arguments" aria-hidden="true">TOC</a></span></h3>
+
+<p>Most commands expect numeric arguments, like number literals, variable
+names, or expressions.
+</p>
+<p><a href="#cmd_005fsetcolor"><code>setcolor</code></a> and <a href="#cmd_005fcolorstop"><code>colorstop</code></a> expect a color.
+</p>
+<p><a href="#cmd_005fsetlinecap"><code>setlinecap</code></a> and <a href="#cmd_005fsetlinejoin"><code>setlinejoin</code></a> expect a constant value.
+</p>
+<a name="Number-Literals"></a>
+<h4 class="subsection">2.4.1 Number Literals<span class="pull-right"><a class="anchor hidden-xs" href="#Number-Literals" aria-hidden="true">#</a> <a class="anchor hidden-xs"href="#toc-Number-Literals" aria-hidden="true">TOC</a></span></h4>
+
+<p>A number literal is an item in the script that represents a constant
+value. Any item that starts with a decimal digit (between <code>0</code> and
+<code>9</code>), a <code>-</code> or a <code>+</code>, is interpreted as a number literal.
+</p>
+<p>The value is parsed with
+<a href="https://ffmpeg.org/doxygen/trunk/eval_8c.html#a7d21905c92ee5af0bb529d2daf8cb7c3"><code>av_strtod</code></a>.
+It supports the prefix <code>0x</code> to write a value with hexadecimal
+digits, and
+<a href="https://ffmpeg.org/ffmpeg-utils.html#:~:text=The%20evaluator%20also%20recognizes%20the%20International%20System%20unit%20prefixes">many
+units</a> (like <code>K</code> or <code>GiB</code>).
+</p>
+<p>In the next example, all literals represent the same value:
+</p>
+<div class="example">
+<pre class="example">10000
+1e4
+10K
+0x2710
+</pre></div>
+
+<a name="Expressions"></a>
+<h4 class="subsection">2.4.2 Expressions<span class="pull-right"><a class="anchor hidden-xs" href="#Expressions" aria-hidden="true">#</a> <a class="anchor hidden-xs"href="#toc-Expressions" aria-hidden="true">TOC</a></span></h4>
+
+<p><a href="ffmpeg-utils.html#Expression-Evaluation">(ffmpeg-utils)FFmpeg expressions</a> can be used as arguments for any command that expects a numeric
+argument. The expression must be enclosed in parenthesis.
+</p>
+<table class="cartouche" border="1"><tr><td>
+<p>The variables <var>w</var> and <var>h</var> represent the width and height of the
+frame. We can compute the center of the frame by dividing them by <code>2</code>:
+</p>
+<div class="example">
+<pre class="example">M (w / 2) (h / 2)
+</pre></div>
+
+<p>They can also contain parenthesis (to group operations, to call functions,
+etc):
+</p>
+<div class="example">
+<pre class="example">moveto
+    ((w + 10) / 2)      // x
+    (h / (2 * cos(t)))  // y
+</pre></div>
+
+</td></tr></table>
+
+<p>The variables <var>n</var> and <var>t</var> can be used to compute a value that changes
+over time.
+</p>
+<table class="cartouche" border="1"><tr><td>
+<p>To draw a circle oscillating from left to right, we can use an
+expression based on <code>sin(t)</code> for the <code>x</code> coordinate:
+</p>
+<div class="example">
+<pre class="example">circle
+    (w / 2 + sin(2 * t) * w / 4)  // x
+    (h / 2)                       // y
+    (w / 5)                       // radius
+
+stroke
+</pre></div>
+
+</td></tr></table>
+
+<p>Expressions can be split in multiple lines, but they can&rsquo;t contain
+comments within them.
+</p>
+<div class="example">
+<pre class="example">moveto   // This is a comment.
+    (w   // This is part of the expression, not a comment.
+     + h)
+</pre></div>
+
+<a name="Variable-Names"></a>
+<h4 class="subsection">2.4.3 Variable Names<span class="pull-right"><a class="anchor hidden-xs" href="#Variable-Names" aria-hidden="true">#</a> <a class="anchor hidden-xs"href="#toc-Variable-Names" aria-hidden="true">TOC</a></span></h4>
+
+<p>When an expression is only a reference to a variable, the parenthesis
+can be omitted, and the item is just the variable name.
+</p>
+<table class="cartouche" border="1"><tr><td>
+<p>The next 3 expressions are equivalent: in all cases, they create a
+rectangle covering the whole frame.
+</p>
+<div class="example">
+<pre class="example">rect (0) (0) (w) (h)
+
+rect 0 0 w h
+
+rect (0) 0 (w) h
+</pre></div>
+
+</td></tr></table>
+
+<p>It is possible to create a variable with the same name of a command, and
+then use it as an argument. In the previous example, the item <var>h</var> is a
+reference to a variable (frame height), but in other contexts it may be
+a command (<a href="#cmd_005fh"><code>h</code></a>).
+</p>
+<p>For <a href="#implicit-commands">implicit commands</a>, the parser prioritizes
+commands over variable names when it has to determine if the command is
+reused.
+</p>
+<table class="cartouche" border="1"><tr><td>
+<p>In this example, the variable <var>c</var> is used as the first argument in two
+calls to <a href="#cmd_005fl"><code>l</code></a>. However, only the first one is valid, because in the
+second call the parser recognizes <a href="#cmd_005fc"><code>c</code></a> as a command.
+</p>
+<div class="example">
+<pre class="example">setvar c 5
+l c 10 c 15
+</pre></div>
+
+<p>This issue can be fixed by surrounding the start of the second call with
+parenthesis:
+</p>
+<div class="example">
+<pre class="example">setvar c 5
+l c 10 (c) 15
+</pre></div>
+
+</td></tr></table>
+
+<span id="Colors"></span><a name="Colors-1"></a>
+<h4 class="subsection">2.4.4 Colors<span class="pull-right"><a class="anchor hidden-xs" href="#Colors-1" aria-hidden="true">#</a> <a class="anchor hidden-xs"href="#toc-Colors-1" aria-hidden="true">TOC</a></span></h4>
+
+<p>The color to stroke and to fill paths can be set with <a href="#cmd_005fsetcolor"><code>setcolor</code></a>.
+Its argument has the same syntax for colors in FFmpeg:
+</p>
+<ul>
+<li> A <a href="ffmpeg-utils.html#Color">(ffmpeg-utils)predefined color name</a>.
+
+</li><li> In <code>#RRGGBB</code> format.
+
+</li><li> Optionally, an <code>@a</code> suffix can be added to set the alpha value,
+where <code>a</code> is a number between <code>0</code> and <code>1</code>.
+</li></ul>
+
+<div class="example">
+<pre class="example">circle 70 70 60
+setcolor #FF0000
+fill
+
+circle 170 170 60
+setcolor blue@0.5
+fill
+</pre></div>
+
+<p>The color can be a variable name. In that case, it must be assigned with
+<a href="#cmd_005fdefrgba"><code>defrgba</code></a>, <a href="#cmd_005fdefhsla"><code>defhsla</code></a>, or <a href="#cmd_005fsetvar"><code>setvar</code></a> and a color.
+</p>
+<div class="example">
+<pre class="example">circle 70 70 60
+setvar CustomGreen #22FF44
+setcolor CustomGreen
+fill
+
+circle 170 170 60
+defhsla CustomBlue 200 0.7 0.5 1
+setcolor CustomBlue
+fill
+</pre></div>
+
+<p>The commands <a href="#cmd_005fsetrgba"><code>setrgba</code></a> and <a href="#cmd_005fsethsla"><code>sethsla</code></a> allow setting colors using
+expressions. Similar to <a href="#cmd_005fdefrgba"><code>defrgba</code></a> and <a href="#cmd_005fdefhsla"><code>defhsla</code></a>, but with no
+intermediate variable.
+</p>
+<a name="Constants"></a>
+<h4 class="subsection">2.4.5 Constants<span class="pull-right"><a class="anchor hidden-xs" href="#Constants" aria-hidden="true">#</a> <a class="anchor hidden-xs"href="#toc-Constants" aria-hidden="true">TOC</a></span></h4>
+
+<p>The argument for <a href="#cmd_005fsetlinecap"><code>setlinecap</code></a> and <a href="#cmd_005fsetlinejoin"><code>setlinejoin</code></a> is an
+identifier referring to a constant value.
+</p>
+<div class="example">
+<pre class="example">setlinecap round
+</pre></div>
+
+<a name="Guide"></a>
+<h2 class="chapter">3 Guide<span class="pull-right"><a class="anchor hidden-xs" href="#Guide" aria-hidden="true">#</a> <a class="anchor hidden-xs"href="#toc-Guide" aria-hidden="true">TOC</a></span></h2>
+
+<a name="Paths"></a>
+<h3 class="section">3.1 Paths<span class="pull-right"><a class="anchor hidden-xs" href="#Paths" aria-hidden="true">#</a> <a class="anchor hidden-xs"href="#toc-Paths" aria-hidden="true">TOC</a></span></h3>
+
+<p>A path is a complex shape, composed by lines and curves, that can be
+used to fill a region, to stroke an outline, or to establish a clip
+region.
+</p>
+<p>In order to draw anything on top of a video frame, first we have to
+define a path, and then use <a href="#cmd_005fstroke"><code>stroke</code></a> or <a href="#cmd_005ffill"><code>fill</code></a>.
+</p>
+<p>The
+<a href="https://developer.mozilla.org/en-US/docs/Web/SVG/Tutorials/SVG_from_scratch/Paths">tutorial
+on paths in MDN</a> is a good introduction to the topic. It is focused on
+<a href="https://developer.mozilla.org/en-US/docs/Web/SVG/Reference/Element/path">SVG&rsquo;s <code>&lt;path&gt;</code></a>, but the same concepts can be applied in drawvg.
+</p>
+<span id="current-point"></span><a name="Current-Point"></a>
+<h4 class="subsection">3.1.1 Current Point<span class="pull-right"><a class="anchor hidden-xs" href="#Current-Point" aria-hidden="true">#</a> <a class="anchor hidden-xs"href="#toc-Current-Point" aria-hidden="true">TOC</a></span></h4>
+
+<p>Some commands require a <em>current point</em>. Initially, the
+<em>current point</em> is set to
+<a href="https://en.wikipedia.org/wiki/NaN"><code>NaN</code></a>. It is initialized
+with <a href="#cmd_005fM"><code>M</code></a> or <a href="#cmd_005fmoveto"><code>moveto</code></a>. Other commands, like <a href="#cmd_005flineto"><code>lineto</code></a> or
+<a href="#cmd_005fcurveto"><code>curveto</code></a>, updates the <em>current point</em> to the new end of the
+shape.
+</p>
+<p>The <em>current point</em> can be cleared with <a href="#cmd_005fnewpath"><code>newpath</code></a>. Commands
+that clear the path, like <a href="#cmd_005fstroke"><code>stroke</code></a> or <a href="#cmd_005ffill"><code>fill</code></a>, also clear the
+<em>current point</em>.
+</p>
+<table class="cartouche" border="1"><tr><td>
+<p><a href="#cmd_005frlineto"><code>rlineto</code></a> uses coordinates relative to the <em>current point</em>.
+</p>
+<p>Given this script:
+</p>
+<div class="example">
+<pre class="example">moveto 20 100
+rlineto 150 -90
+rlineto -50 200
+closepath
+stroke
+</pre></div>
+
+<p>These are the coordinates of the <em>current point</em> after executing
+each command:
+</p>
+<table>
+<thead><tr><th width="50%">Command</th><th width="50%">Current Point</th></tr></thead>
+<tr><td width="50%"><code>moveto 20 100</code></td><td width="50%"><code>20, 100</code></td></tr>
+<tr><td width="50%"><code>rlineto 150 -90</code></td><td width="50%"><code>170, 10</code></td></tr>
+<tr><td width="50%"><code>rlineto -10 50</code></td><td width="50%"><code>140, 210</code></td></tr>
+<tr><td width="50%"><code>closepath</code></td><td width="50%"><code>20, 100</code></td></tr>
+</table>
+
+<p>The same script can be written with single-letter aliases:
+</p>
+<div class="example">
+<pre class="example">M 20 100 l 150 -90 -50 200 z stroke
+</pre></div>
+
+</td></tr></table>
+
+<a name="Defining-a-Shape"></a>
+<h4 class="subsection">3.1.2 Defining a Shape<span class="pull-right"><a class="anchor hidden-xs" href="#Defining-a-Shape" aria-hidden="true">#</a> <a class="anchor hidden-xs"href="#toc-Defining-a-Shape" aria-hidden="true">TOC</a></span></h4>
+
+<p>A path is defined by adding lines, curves, or basic shapes.
+</p>
+<ul>
+<li> Basic shapes
+
+<ul>
+<li> <a href="#cmd_005fcircle"><code>circle</code></a>
+</li><li> <a href="#cmd_005fellipse"><code>ellipse</code></a>
+</li><li> <a href="#cmd_005frect"><code>rect</code></a>
+</li><li> <a href="#cmd_005froundedrect"><code>roundedrect</code></a>
+</li></ul>
+
+</li><li> Lines
+<ul>
+<li> <a href="#cmd_005fM"><code>M</code></a>, <a href="#cmd_005fmoveto"><code>moveto</code></a>
+</li><li> <a href="#cmd_005fm"><code>m</code></a>, <a href="#cmd_005frmoveto"><code>rmoveto</code></a>
+</li><li> <a href="#cmd_005fH"><code>H</code></a>, <a href="#cmd_005fh"><code>h</code></a>
+</li><li> <a href="#cmd_005fV"><code>V</code></a>, <a href="#cmd_005fv"><code>v</code></a>
+</li><li> <a href="#cmd_005fL"><code>L</code></a>, <a href="#cmd_005flineto"><code>lineto</code></a>
+</li><li> <a href="#cmd_005fl"><code>l</code></a>, <a href="#cmd_005frlineto"><code>rlineto</code></a>
+</li><li> <a href="#cmd_005fZ"><code>Z</code></a>, <a href="#cmd_005fz"><code>z</code></a>, <a href="#cmd_005fclosepath"><code>closepath</code></a>
+</li></ul>
+
+</li><li> Curves
+<ul>
+<li> <a href="#cmd_005farc"><code>arc</code></a>, <a href="#cmd_005farcn"><code>arcn</code></a>
+</li><li> <a href="#cmd_005fC"><code>C</code></a>, <a href="#cmd_005fcurveto"><code>curveto</code></a>,
+</li><li> <a href="#cmd_005fc"><code>c</code></a>, <a href="#cmd_005frcurveto"><code>rcurveto</code></a>
+</li><li> <a href="#cmd_005fQ"><code>Q</code></a>, <a href="#cmd_005fq"><code>q</code></a>
+</li><li> <a href="#cmd_005fS"><code>S</code></a>, <a href="#cmd_005fs"><code>s</code></a>
+</li><li> <a href="#cmd_005fT"><code>T</code></a>, <a href="#cmd_005ft"><code>t</code></a>
+</li></ul>
+
+</li></ul>
+
+<p>Single-letter commands are taken from <a href="https://developer.mozilla.org/en-US/docs/Web/SVG/Reference/Element/path">SVG&rsquo;s <code>&lt;path&gt;</code></a>.
+</p>
+<span id="fill-rules"></span><a name="Fill"></a>
+<h4 class="subsection">3.1.3 Fill<span class="pull-right"><a class="anchor hidden-xs" href="#Fill" aria-hidden="true">#</a> <a class="anchor hidden-xs"href="#toc-Fill" aria-hidden="true">TOC</a></span></h4>
+
+<p>The region within the shape defined by a path can be filled with
+<a href="#cmd_005ffill"><code>fill</code></a> or <a href="#cmd_005feofill"><code>eofill</code></a>. Each command uses a different
+<a href="https://www.cairographics.org/manual/cairo-cairo-t.html#cairo-fill-rule-t">fill
+rule</a>:
+</p>
+<ul>
+<li> <a href="#cmd_005ffill"><code>fill</code></a> uses the
+<a href="https://www.cairographics.org/manual/cairo-cairo-t.html#CAIRO-FILL-RULE-WINDING:CAPS">winding
+rule</a>, also known as
+<a href="https://en.wikipedia.org/wiki/Nonzero-rule">nonzero rule</a>.
+</li><li> <a href="#cmd_005feofill"><code>eofill</code></a> uses the
+<a href="https://www.cairographics.org/manual/cairo-cairo-t.html#CAIRO-FILL-RULE-EVEN-ODD:CAPS">even&ndash;odd
+rule</a>.
+</li></ul>
+
+<table class="cartouche" border="1"><tr><td>
+<p>This script shows the difference between the
+<a href="https://www.cairographics.org/manual/cairo-cairo-t.html#CAIRO-FILL-RULE-WINDING:CAPS">winding</a>
+and
+<a href="https://www.cairographics.org/manual/cairo-cairo-t.html#CAIRO-FILL-RULE-EVEN-ODD:CAPS">even&ndash;odd</a>
+rules:
+</p>
+<div class="example">
+<pre class="example">rect 50 10 100 60
+circle 150 70 40
+setcolor seagreen
+fill
+
+rect 50 130 100 60
+circle 150 190 40
+setcolor skyblue
+eofill
+</pre></div>
+
+</td></tr></table>
+
+<a name="Stroke"></a>
+<h4 class="subsection">3.1.4 Stroke<span class="pull-right"><a class="anchor hidden-xs" href="#Stroke" aria-hidden="true">#</a> <a class="anchor hidden-xs"href="#toc-Stroke" aria-hidden="true">TOC</a></span></h4>
+
+<p><a href="#cmd_005fstroke"><code>stroke</code></a> draws a line around the shape defined by the path. The
+stroke can be configured with different commands:
+</p>
+<ul>
+<li> <a href="#cmd_005fsetdash"><code>setdash</code></a>
+</li><li> <a href="#cmd_005fsetdashoffset"><code>setdashoffset</code></a>
+</li><li> <a href="#cmd_005fsetlinecap"><code>setlinecap</code></a>
+</li><li> <a href="#cmd_005fsetlinejoin"><code>setlinejoin</code></a>
+</li><li> <a href="#cmd_005fsetlinewidth"><code>setlinewidth</code></a>
+</li><li> <a href="#cmd_005fresetdash"><code>resetdash</code></a>
+</li></ul>
+
+<table class="cartouche" border="1"><tr><td>
+<p>This example use <a href="#cmd_005fsetdashoffset"><code>setdashoffset</code></a> to animate the stroke:
+</p>
+<div class="example">
+<pre class="example">moveto 0 0
+lineto w h
+
+setlinecap round
+setdash 50 50
+setlinewidth 20
+setdashoffset (hypot(w, h) * t / -3)
+setcolor seagreen
+
+stroke
+</pre></div>
+
+</td></tr></table>
+
+<a name="Clip"></a>
+<h4 class="subsection">3.1.5 Clip<span class="pull-right"><a class="anchor hidden-xs" href="#Clip" aria-hidden="true">#</a> <a class="anchor hidden-xs"href="#toc-Clip" aria-hidden="true">TOC</a></span></h4>
+
+<p>A <a href="https://en.wikipedia.org/wiki/Clipping_(computer_graphics)">clip
+region</a> can be established with <a href="#cmd_005fclip"><code>clip</code></a> and <a href="#cmd_005feoclip"><code>eoclip</code></a>.
+</p>
+<p>If there is an active clip region, the new clip region will be the
+intersection between the existing one and the path. <a href="#cmd_005fresetclip"><code>resetclip</code></a>
+reset the clip region to the whole frame.
+</p>
+<p><a href="#cmd_005feoclip"><code>eoclip</code></a> uses the
+<a href="https://www.cairographics.org/manual/cairo-cairo-t.html#CAIRO-FILL-RULE-EVEN-ODD:CAPS">even&ndash;odd
+rule</a> to compute the clip region.
+</p>
+<table class="cartouche" border="1"><tr><td>
+<div class="example">
+<pre class="example">rect 50 50 100 200
+clip
+
+circle 30 30 150
+setcolor seagreen
+fill
+
+// Draw outside the clip region.
+resetclip
+circle 30 30 150
+setlinewidth 3
+setcolor skyblue
+stroke
+</pre></div>
+
+</td></tr></table>
+
+<a name="Preserving-Paths"></a>
+<h4 class="subsection">3.1.6 Preserving Paths<span class="pull-right"><a class="anchor hidden-xs" href="#Preserving-Paths" aria-hidden="true">#</a> <a class="anchor hidden-xs"href="#toc-Preserving-Paths" aria-hidden="true">TOC</a></span></h4>
+
+<p>The path is cleared after any operation on it, like <a href="#cmd_005ffill"><code>fill</code></a> or
+<a href="#cmd_005fstroke"><code>stroke</code></a>. To reuse the same path in multiple operations,
+<a href="#cmd_005fpreserve"><code>preserve</code></a> must be called before them.
+</p>
+<table class="cartouche" border="1"><tr><td>
+<p>In this example, each path is used twice.
+</p>
+<div class="example">
+<pre class="example">circle 120 120 50
+setcolor seagreen
+preserve stroke
+clip
+
+circle 100 100 50
+setcolor skyblue
+preserve fill
+setcolor tomato
+stroke
+</pre></div>
+
+</td></tr></table>
+
+<a name="Variables"></a>
+<h3 class="section">3.2 Variables<span class="pull-right"><a class="anchor hidden-xs" href="#Variables" aria-hidden="true">#</a> <a class="anchor hidden-xs"href="#toc-Variables" aria-hidden="true">TOC</a></span></h3>
+
+<p>A drawvg can use some variables, provided by the interpreter, to compute
+values in <a href="ffmpeg-utils.html#Expression-Evaluation">(ffmpeg-utils)FFmpeg expressions</a>:
+</p>
+<dl compact="compact">
+<dt><var>cx</var></dt>
+<dd><p>X coordinate of the <a href="#current-point">current point</a>.
+</p>
+</dd>
+<dt><var>cy</var></dt>
+<dd><p>Y coordinate of the <a href="#current-point">current point</a>.
+</p>
+</dd>
+<dt><var>w</var></dt>
+<dd><p>Width, in pixels, of the frame.
+</p>
+</dd>
+<dt><var>h</var></dt>
+<dd><p>Height, in pixels, of the frame.
+</p>
+</dd>
+<dt><var>i</var></dt>
+<dd><p>The loop counter in repeat blocks.
+</p>
+</dd>
+<dt><var>n</var></dt>
+<dd><p>Frame number.
+</p>
+</dd>
+<dt><var>t</var></dt>
+<dd><p>Timestamp, in seconds.
+</p>
+</dd>
+<dt><var>ts</var></dt>
+<dd><p>Timestamp, in seconds, of the first frame.
+</p>
+</dd>
+<dt><var>duration</var></dt>
+<dd><p>Duration, in seconds, of the frame.
+</p></dd>
+</dl>
+
+<span id="User-Variables"></span><a name="User-Variables-1"></a>
+<h4 class="subsection">3.2.1 User Variables<span class="pull-right"><a class="anchor hidden-xs" href="#User-Variables-1" aria-hidden="true">#</a> <a class="anchor hidden-xs"href="#toc-User-Variables-1" aria-hidden="true">TOC</a></span></h4>
+
+<p>New variables can be created with the <a href="#cmd_005fsetvar"><code>setvar</code></a> command. It
+associates a name with a numeric value.
+</p>
+<p>The name must follow these rules:
+</p>
+<ul>
+<li> It must start with an ASCII letter or an underscore (<code>_</code>).
+
+</li><li> It can contain only ASCII letters, underscores, and digits.
+
+</li><li> It must not match the name of a variable provided by the interpreter
+(like <var>w</var> or <var>t</var>).
+</li></ul>
+
+<p>The same variable can be assigned multiple times.
+</p>
+<table class="cartouche" border="1"><tr><td>
+<p>In this example, the result of an expression is stored in a variable
+with the name <var>progress</var>. Then, it is used for the <var>x</var> and
+<var>width</var> arguments of <a href="#cmd_005frect"><code>rect</code></a>.
+</p>
+<div class="example">
+<pre class="example">setvar progress (w * (pow(mod(t / 2 + 0.5, 1), 2.5)))
+
+rect ((w - progress) / 2) 0 progress h
+
+setcolor darkblue
+fill
+</pre></div>
+
+</td></tr></table>
+
+<p>Currently, a script can contain only 20 different variable names, but
+this limit can be modified in the future.
+</p>
+<span id="current-pattern"></span><a name="Patterns"></a>
+<h3 class="section">3.3 Patterns<span class="pull-right"><a class="anchor hidden-xs" href="#Patterns" aria-hidden="true">#</a> <a class="anchor hidden-xs"href="#toc-Patterns" aria-hidden="true">TOC</a></span></h3>
+
+<p>The pattern for fill and stroke operations can be either a solid color,
+or a gradient.
+</p>
+<ul>
+<li> Solid colors.
+
+<ul>
+<li> <a href="#cmd_005fsetcolor"><code>setcolor</code></a>
+</li><li> <a href="#cmd_005fsethsla"><code>sethsla</code></a>
+</li><li> <a href="#cmd_005fsetrgba"><code>setrgba</code></a>
+</li></ul>
+
+</li><li> Gradients.
+
+<ul>
+<li> <a href="#cmd_005flineargrad"><code>lineargrad</code></a>
+</li><li> <a href="#cmd_005fradialgrad"><code>radialgrad</code></a>
+</li></ul>
+
+</li></ul>
+
+<p>The pattern is not cleared after being used in a fill or stroke
+operation, but it is replaced by any command that sets a new pattern.
+</p>
+<a name="Gradients"></a>
+<h4 class="subsection">3.3.1 Gradients<span class="pull-right"><a class="anchor hidden-xs" href="#Gradients" aria-hidden="true">#</a> <a class="anchor hidden-xs"href="#toc-Gradients" aria-hidden="true">TOC</a></span></h4>
+
+<p>To configure a gradient, first call to <a href="#cmd_005flineargrad"><code>lineargrad</code></a> or
+<a href="#cmd_005fradialgrad"><code>radialgrad</code></a>, and then add color stops by calling <a href="#cmd_005fcolorstop"><code>colorstop</code></a>
+for each stop.
+</p>
+<table class="cartouche" border="1"><tr><td>
+<p>In this example, the whole frame is filled with a linear gradient:
+</p>
+<div class="example">
+<pre class="example">lineargrad 0 0 w h
+colorstop 0 skyblue
+colorstop 1 darkblue
+
+rect 0 0 w h
+fill
+</pre></div>
+
+<p>In this example, a radial gradient is used to simulate a sphere:
+</p>
+<div class="example">
+<pre class="example">radialgrad 90 90 5 120 120 100
+colorstop 0.0 #90DDFF
+colorstop 0.9 #000030
+colorstop 1.0 #000000
+
+rect 0 0 w h
+fill
+</pre></div>
+
+</td></tr></table>
+
+<a name="Variables-1"></a>
+<h4 class="subsection">3.3.2 Variables<span class="pull-right"><a class="anchor hidden-xs" href="#Variables-1" aria-hidden="true">#</a> <a class="anchor hidden-xs"href="#toc-Variables-1" aria-hidden="true">TOC</a></span></h4>
+
+<p><a href="#cmd_005fsetcolor"><code>setcolor</code></a> and <a href="#cmd_005fcolorstop"><code>colorstop</code></a> accept a variable name as the
+argument. The variable must be assigned with <a href="#cmd_005fdefrgba"><code>defrgba</code></a>,
+<a href="#cmd_005fdefhsla"><code>defhsla</code></a>, or <a href="#cmd_005fsetvar"><code>setvar</code></a> and a color.
+</p>
+<table class="cartouche" border="1"><tr><td>
+<div class="example">
+<pre class="example">// Use color #1020FF, alpha = 50%
+setvar someblue #1020FF@0.5
+
+setcolor someblue
+
+rect 30 30 120 120
+fill
+
+rect 90 90 120 120
+fill
+</pre></div>
+
+</td></tr></table>
+
+<p>If a variable has the same name of a <a href="ffmpeg-utils.html#Color">(ffmpeg-utils)known color</a>, the
+variable has preference, and will be used instead of the predefined color.
+</p>
+<table class="cartouche" border="1"><tr><td>
+<div class="example">
+<pre class="example">setcolor teal
+rect 30 30 120 120
+fill
+
+setvar teal #70AAAA
+setcolor teal         // Use the new color for `teal`.
+rect 90 90 120 120
+fill
+</pre></div>
+
+</td></tr></table>
+
+<p><a href="#cmd_005fdefrgba"><code>defrgba</code></a> and <a href="#cmd_005fdefhsla"><code>defhsla</code></a> assign a color to a variable, by providing
+an expression for each color component:
+</p>
+<ul>
+<li> For <a href="#cmd_005fdefrgba"><code>defrgba</code></a>: <em>red</em>, <em>green</em>, <em>blue</em>, and
+<em>alpha</em>.
+
+</li><li> For <a href="#cmd_005fdefhsla"><code>defhsla</code></a>: <em>hue</em>, <em>saturation</em>, <em>lightness</em>, and
+<em>alpha</em>.
+</li></ul>
+
+<p>Each color component must be in range <code>0</code> to <code>1</code>, except
+<em>hue</em>, which is <code>0</code> to <code>360</code>.
+</p>
+<table class="cartouche" border="1"><tr><td>
+<div class="example">
+<pre class="example">defrgba colorA 1 0.5 0.25 1     // colorA = RGB(255, 127, 63)
+defhsla colorB 200 0.75 0.25 1  // colorB = HSL(200, 75%, 25%)
+
+rect 0 0 (w / 2) h
+setcolor colorA
+fill
+
+rect (w / 2) 0 (w / 2) h
+setcolor colorB
+fill
+</pre></div>
+
+</td></tr></table>
+
+<span id="transformation-matrix"></span><a name="Transformations"></a>
+<h3 class="section">3.4 Transformations<span class="pull-right"><a class="anchor hidden-xs" href="#Transformations" aria-hidden="true">#</a> <a class="anchor hidden-xs"href="#toc-Transformations" aria-hidden="true">TOC</a></span></h3>
+
+<p>The coordinates for each command can be scaled, rotated, and translated,
+by using the following commands:
+</p>
+<ul>
+<li> <a href="#cmd_005frotate"><code>rotate</code></a>
+</li><li> <a href="#cmd_005fscale"><code>scale</code></a>
+</li><li> <a href="#cmd_005fscalexy"><code>scalexy</code></a>
+</li><li> <a href="#cmd_005ftranslate"><code>translate</code></a>
+</li></ul>
+
+<p>The transformations are applied when the command is executed. They have
+no effect on the existing path, only on the new segments added to it.
+</p>
+<p>They are done by updating the
+<a href="https://www.cairographics.org/manual/cairo-Transformations.html">current
+transformation matrix</a> in the Cairo context. To reset the matrix to its
+original state, before any transformation, use <a href="#cmd_005fresetmatrix"><code>resetmatrix</code></a>.
+</p>
+<p>The transform origin for scale and rotation is initially at <code>0, 0</code>,
+but it can be adjusted with <a href="#cmd_005ftranslate"><code>translate</code></a>.
+</p>
+<table class="cartouche" border="1"><tr><td>
+<div class="example">
+<pre class="example">// Map (0, 0) as the center of the frame.
+translate (w / 2) (h / 2)
+
+// Scale the space as if the frame is 1x1 pixel.
+scalexy w h
+
+// Draw multiple lines with the same arguments,
+// but each one on a different rotation.
+repeat 10 {
+    rotate (PI / 10)
+    M -0.25 0
+    H 0.25
+}
+
+// Reset transformations, so the scale does not
+// affect stroke.
+resetmatrix
+
+stroke
+</pre></div>
+
+</td></tr></table>
+
+<span id="State-Stack"></span><a name="State-Stack-1"></a>
+<h3 class="section">3.5 State Stack<span class="pull-right"><a class="anchor hidden-xs" href="#State-Stack-1" aria-hidden="true">#</a> <a class="anchor hidden-xs"href="#toc-State-Stack-1" aria-hidden="true">TOC</a></span></h3>
+
+<p>The state of a drawvg script contains all parameters used for drawing
+operations, like the current color, the transformation matrix, the
+stroke configuration, etc.
+</p>
+<p>The <a href="#cmd_005fsave"><code>save</code></a> command pushes a snapshot of the state to an internal
+stack. Later, <a href="#cmd_005frestore"><code>restore</code></a> pops the latest snapshot from the stack,
+and uses it as the new state.
+</p>
+<p>The parameters that can be saved and restored are:
+</p>
+<ul>
+<li> Pattern for stroke and fill operations.
+
+<ul>
+<li> <a href="#cmd_005flineargrad"><code>lineargrad</code></a>
+</li><li> <a href="#cmd_005fradialgrad"><code>radialgrad</code></a>
+</li><li> <a href="#cmd_005fsetrgba"><code>setrgba</code></a>
+</li><li> <a href="#cmd_005fsetcolor"><code>setcolor</code></a>
+</li><li> <a href="#cmd_005fsethsla"><code>sethsla</code></a>
+</li></ul>
+
+</li><li> Transformation matrix.
+
+<ul>
+<li> <a href="#cmd_005fresetmatrix"><code>resetmatrix</code></a>
+</li><li> <a href="#cmd_005frotate"><code>rotate</code></a>
+</li><li> <a href="#cmd_005fscale"><code>scale</code></a>
+</li><li> <a href="#cmd_005fscalexy"><code>scalexy</code></a>
+</li><li> <a href="#cmd_005ftranslate"><code>translate</code></a>
+</li></ul>
+
+</li><li> Stroke configuration.
+
+<ul>
+<li> <a href="#cmd_005fsetdash"><code>setdash</code></a>
+</li><li> <a href="#cmd_005fsetdashoffset"><code>setdashoffset</code></a>
+</li><li> <a href="#cmd_005fsetlinecap"><code>setlinecap</code></a>
+</li><li> <a href="#cmd_005fsetlinejoin"><code>setlinejoin</code></a>
+</li><li> <a href="#cmd_005fsetlinewidth"><code>setlinewidth</code></a>
+</li></ul>
+
+</li><li> Clip region
+
+<ul>
+<li> <a href="#cmd_005fclip"><code>clip</code></a>
+</li><li> <a href="#cmd_005fresetclip"><code>resetclip</code></a>
+</li></ul>
+
+</li></ul>
+
+<span id="Frame-Metadata"></span><a name="Frame-Metadata-1"></a>
+<h3 class="section">3.6 Frame Metadata<span class="pull-right"><a class="anchor hidden-xs" href="#Frame-Metadata-1" aria-hidden="true">#</a> <a class="anchor hidden-xs"href="#toc-Frame-Metadata-1" aria-hidden="true">TOC</a></span></h3>
+
+<p>Some FFmpeg filters add metadata to frames. The command
+<a href="#cmd_005fgetmetadata"><code>getmetadata</code></a> can read metadata items containing a numeric value,
+and store it in a variable that can be used for command arguments.
+</p>
+<table class="cartouche" border="1"><tr><td>
+<p>The <code>cropdetect</code> filter computes the parameters to remove empty
+regions around the video. These parameters are accessible in the
+<code>lavfi.cropdetect</code> keys of the frame metadata.
+</p>
+<div class="example">
+<pre class="example">// Get metadata from cropdetect filter and store it
+// in `cd*` variables.
+getmetadata cdx lavfi.cropdetect.x
+getmetadata cdy lavfi.cropdetect.y
+getmetadata cdw lavfi.cropdetect.w
+getmetadata cdh lavfi.cropdetect.h
+
+rect cdx cdy cdw cdh
+setcolor yellow@0.5
+setlinewidth 10
+stroke
+</pre></div>
+
+<p>To test the script, copy it to a <code>drawcropdetect.vgs</code> file, and
+then execute a command like this:
+</p>
+<div class="example">
+<pre class="example">ffplay -i example-video.webm -vf 'cropdetect, drawvg=file=drawcropdetect.vgs'
+</pre></div>
+
+</td></tr></table>
+
+<a name="if-_002f-repeat-Statements"></a>
+<h3 class="section">3.7 <code>if</code> / <code>repeat</code> Statements<span class="pull-right"><a class="anchor hidden-xs" href="#if-_002f-repeat-Statements" aria-hidden="true">#</a> <a class="anchor hidden-xs"href="#toc-if-_002f-repeat-Statements" aria-hidden="true">TOC</a></span></h3>
+
+<p>There is limited support for control flow statements: only <a href="#cmd_005fif"><code>if</code></a> and
+<a href="#cmd_005frepeat"><code>repeat</code></a>.
+</p>
+<p>Both commands receive two arguments: an expression and a block.
+</p>
+<div class="example">
+<pre class="example">if (condition) {
+    // commands
+}
+
+repeat (count) {
+    // commands
+}
+</pre></div>
+
+<p><a href="#cmd_005fif"><code>if</code></a> executes its block if the result of <code>(condition)</code> is not
+zero.
+</p>
+<p><a href="#cmd_005frepeat"><code>repeat</code></a> executes its block the number of times specified by
+<code>(count)</code>. In each iteration, the variable <var>i</var> is used as a
+<a href="https://en.wikipedia.org/wiki/For_loop#Loop_counters">loop
+counter</a>.
+</p>
+<p>If the result of the expression is not a finite number (like
+<a href="https://en.wikipedia.org/wiki/NaN"><code>NaN</code></a>) the block is not
+executed.
+</p>
+<span id="comp_002doperators"></span><a name="Comparison-and-Logical-Operators"></a>
+<h4 class="subsection">3.7.1 Comparison and Logical Operators<span class="pull-right"><a class="anchor hidden-xs" href="#Comparison-and-Logical-Operators" aria-hidden="true">#</a> <a class="anchor hidden-xs"href="#toc-Comparison-and-Logical-Operators" aria-hidden="true">TOC</a></span></h4>
+
+<p><a href="ffmpeg-utils.html#Expression-Evaluation">(ffmpeg-utils)FFmpeg expressions</a> only supports arithmetic operators (like <code>+</code> for addition).
+Comparison operators (like <code>!=</code>) are supported via functions, while
+logical operators (like <code>&amp;&amp;</code> for <code>AND</code>) can be emulated with
+arithmetic operations.
+</p>
+<table>
+<thead><tr><th width="50%">Expression</th><th width="50%">FFmpeg Equivalent</th></tr></thead>
+<tr><td width="50%"><code>x = y</code></td><td width="50%"><code>eq(x, y)</code></td></tr>
+<tr><td width="50%"><code>x &lt; y</code></td><td width="50%"><code>lt(x, y)</code></td></tr>
+<tr><td width="50%"><code>x &gt; y</code></td><td width="50%"><code>gt(x, y)</code></td></tr>
+<tr><td width="50%"><code>x ≤ y</code></td><td width="50%"><code>lte(x, y)</code></td></tr>
+<tr><td width="50%"><code>x ≥ y</code></td><td width="50%"><code>gte(x, y)</code></td></tr>
+<tr><td width="50%"><code>a ≤ x ≤ b</code></td><td width="50%"><code>between(x, a, b)</code></td></tr>
+</table>
+
+<p>Logical operators can be emulated with multiplication (for <code>AND</code>),
+or addition (for <code>OR</code>):
+</p>
+<table>
+<thead><tr><th width="50%">Expression</th><th width="50%">FFmpeg Equivalent</th></tr></thead>
+<tr><td width="50%"><code>x OR y</code></td><td width="50%"><code>x + y</code></td></tr>
+<tr><td width="50%"><code>x AND y</code></td><td width="50%"><code>x * y</code></td></tr>
+</table>
+
+<table class="cartouche" border="1"><tr><td>
+<p>In other programming languages, a code like this:
+</p>
+<div class="example">
+<pre class="example">if (x &gt; y &amp;&amp; z != 1) {
+    // …
+}
+</pre></div>
+
+<p>Can be written for drawvg like this:
+</p>
+<div class="example">
+<pre class="example">if (gt(x, y) * not(eq(z, 1))) {
+    // …
+}
+</pre></div>
+
+</td></tr></table>
+
+<a name="Early-Exit"></a>
+<h4 class="subsection">3.7.2 Early Exit<span class="pull-right"><a class="anchor hidden-xs" href="#Early-Exit" aria-hidden="true">#</a> <a class="anchor hidden-xs"href="#toc-Early-Exit" aria-hidden="true">TOC</a></span></h4>
+<p><a href="#cmd_005fbreak"><code>break</code></a> causes a <a href="#cmd_005frepeat"><code>repeat</code></a> loop to be terminated immediately.
+</p>
+<p>If it is executed outside a <a href="#cmd_005frepeat"><code>repeat</code></a> block, it terminates the whole
+script, or the current procedure.
+</p>
+<table class="cartouche" border="1"><tr><td>
+<p>In this example, we are using the <a href="#func_002drandomg"><code>randomg</code></a> function
+to draw a line with random segments.
+</p>
+<p>The loop can be executed <code>500</code> times, but it is interrupted if the X
+coordinate of the <a href="#current-point">current point</a> (<var>cx</var>) exceeds the frame width
+(<var>w</var>). The <a href="#current-point">current point</a> is updated after each call to
+<a href="#cmd_005frlineto"><code>rlineto</code></a>.
+</p>
+<div class="example">
+<pre class="example">moveto 0 0
+
+repeat 500 {
+    rlineto
+        (randomg(0) * 15)
+        (randomg(0) * 20)
+
+    if (gt(cx, w)) {
+        break
+    }
+}
+
+stroke
+</pre></div>
+
+</td></tr></table>
+
+<span id="Procedures"></span><a name="Procedures-1"></a>
+<h3 class="section">3.8 Procedures<span class="pull-right"><a class="anchor hidden-xs" href="#Procedures-1" aria-hidden="true">#</a> <a class="anchor hidden-xs"href="#toc-Procedures-1" aria-hidden="true">TOC</a></span></h3>
+
+<p>A procedure is a name associated with a block that can be executed
+multiple times. It can take between 0 and 6 parameters.
+</p>
+<p><a href="#cmd_005fproc"><code>proc</code></a> is used to set the parameter names and the block for a
+procedure:
+</p>
+<div class="example">
+<pre class="example">proc p0 {
+    // …
+}
+
+proc p1 param1 param2 {
+    // …
+}
+</pre></div>
+
+<p>Inside the block, the arguments can be accessed as regular variables:
+</p>
+<div class="example">
+<pre class="example">proc square center_x center_y side {
+    rect
+        (center_x - side / 2) (center_y - side / 2)
+        side side
+}
+</pre></div>
+
+<p><a href="#cmd_005fcall"><code>call</code></a> executes the block assigned to the procedure name. It
+requires the name of the procedure, and the value for each parameter
+defined in the call to <a href="#cmd_005fproc"><code>proc</code></a>.
+</p>
+<div class="example">
+<pre class="example">call p0
+
+call p1 1 2
+
+call square (w / 2) (h / 2) (w / t)
+</pre></div>
+
+<table class="cartouche" border="1"><tr><td>
+<p>In this example, the procedure <code>zigzag</code> draws multiple lines from
+the <a href="#current-point">current point</a>.
+</p>
+<div class="example">
+<pre class="example">setvar len (w / 10)
+setlinewidth 5
+
+proc zigzag {
+    repeat 10 {
+        l len len len (-len)
+    }
+
+    stroke
+}
+
+setcolor #40C0FF
+M 0 60
+call zigzag
+
+setcolor #00AABB
+M 0 120
+call zigzag
+
+setcolor #20F0B7
+M 0 180
+call zigzag
+</pre></div>
+
+<p>The color and the Y coordinate of the starting point can be sent as
+procedure arguments:
+</p>
+<div class="example">
+<pre class="example">setvar len (w / 10)
+setlinewidth 5
+
+proc zigzag color y {
+    setcolor color
+
+    M 0 y
+    repeat 10 {
+        l len len len (-len)
+    }
+
+    stroke
+}
+
+call zigzag #40C0FF 60
+call zigzag #00AABB 120
+call zigzag #20F0B7 180
+</pre></div>
+
+</td></tr></table>
+
+<p>When the procedure returns, the value of the variable for each argument
+is restored to the value it had before calling the procedure. Changes in
+other variables (with <a href="#cmd_005fsetvar"><code>setvar</code></a>, <a href="#cmd_005fgetmetadata"><code>getmetadata</code></a>, <a href="#cmd_005fdefhsla"><code>defhsla</code></a>,
+and <a href="#cmd_005fdefrgba"><code>defrgba</code></a>) are preserved.
+</p>
+<table class="cartouche" border="1"><tr><td>
+<p>In the next example, the variable <var>A</var> has the value <code>0</code> before
+calling the procedure <var>P</var>. During the execution of <var>P</var>,
+<code>A</code> is <code>1</code>, but after it, <var>A</var> is <code>0</code> again.
+</p>
+<div class="example">
+<pre class="example">setvar A 0
+
+proc P A {
+    print A
+}
+
+print A
+call P 1
+print A
+</pre></div>
+
+<p>It writes the following messages:
+</p>
+<pre class="verbatim">[7:7] A = 0.000
+[4:8] A = 1.000
+[9:7] A = 0.000
+</pre>
+</td></tr></table>
+
+<p><a href="#cmd_005fbreak"><code>break</code></a> causes the script to leave the current procedure, similar
+to the
+<a href="https://en.wikipedia.org/wiki/Return_statement"><code>return</code>
+statement</a> in other programming languages, unless it is called within a
+<a href="#cmd_005frepeat"><code>repeat</code></a> loop.
+</p>
+<p>The body of the procedure must be defined with <a href="#cmd_005fproc"><code>proc</code></a> <em>before</em>
+using <a href="#cmd_005fcall"><code>call</code></a>.
+</p>
+<table class="cartouche" border="1"><tr><td>
+<p>In this example, when the procedure <code>notyet</code> is called, its body
+has not yet defined, so the execution fails with the error
+<code>Missing body for procedure 'notyet'</code>.
+</p>
+<div class="example">
+<pre class="example">call notyet
+
+proc notyet {
+    // ...
+}
+</pre></div>
+
+</td></tr></table>
+
+<p>A procedure can be redefined by other calls to <a href="#cmd_005fproc"><code>proc</code></a> with the same
+name. In such case, <a href="#cmd_005fcall"><code>call</code></a> invokes the last assigned block.
+</p>
+<table class="cartouche" border="1"><tr><td>
+<p>In this example, the procedure <code>example</code> has two different blocks.
+</p>
+<div class="example">
+<pre class="example">proc example {
+    // block1
+}
+
+call example    // executes block1
+
+proc example {
+    // block2
+}
+
+call example    // executes block2
+</pre></div>
+
+</td></tr></table>
+
+<a name="Functions-in-Expressions"></a>
+<h3 class="section">3.9 Functions in Expressions<span class="pull-right"><a class="anchor hidden-xs" href="#Functions-in-Expressions" aria-hidden="true">#</a> <a class="anchor hidden-xs"href="#toc-Functions-in-Expressions" aria-hidden="true">TOC</a></span></h3>
+
+<p>There are some functions specific to drawvg available in <a href="ffmpeg-utils.html#Expression-Evaluation">(ffmpeg-utils)FFmpeg expressions</a>.
+</p>
+<a name="Function-p"></a>
+<h4 class="subsection">3.9.1 Function <code>p</code><span class="pull-right"><a class="anchor hidden-xs" href="#Function-p" aria-hidden="true">#</a> <a class="anchor hidden-xs"href="#toc-Function-p" aria-hidden="true">TOC</a></span></h4>
+
+<p><code>p(x, y)</code> returns the color of the pixel at coordinates <code>x, y</code>, as a
+<code>0xRRGGBBAA</code> value. It can be assigned to a variable, so the color can be
+available for <a href="#cmd_005fsetcolor"><code>setcolor</code></a> and <a href="#cmd_005fcolorstop"><code>colorstop</code></a> commands.
+</p>
+<p>If a single expression contains multiple calls to the function, it must return
+the value of the last call in order to use it as a color.
+</p>
+<table class="cartouche" border="1"><tr><td>
+<p>In this example, the first call to <code>p(0, 0)</code> is stored in the variable
+<var>0</var> of the expression. Then, the same expression makes a second call to
+<code>p(1, 1)</code>, and finally it returns the value in the variable <var>0</var>.
+</p>
+<div class="example">
+<pre class="example">setvar pixel (st(0, p(0, 0)); p(1, 1); ld(0))
+</pre></div>
+
+<p>Since the result of the expression is not the last call to <code>p</code>, the
+variable <var>pixel</var> can not be used as a color, but it still can be used as
+a numeric <code>0xRRGGBBAA</code> value.
+</p>
+</td></tr></table>
+
+<p>If the coordinates are outside the frame, or any of the arguments is not
+a finite number (like
+<a href="https://en.wikipedia.org/wiki/NaN"><code>NaN</code></a>), the function
+returns <code>NaN</code>.
+</p>
+<p>The <a href="#transformation-matrix">transformation matrix</a> is applied to the
+arguments. To use the original frame coordinates, call
+<a href="#cmd_005fresetmatrix"><code>resetmatrix</code></a> between <a href="#cmd_005fsave"><code>save</code></a> and <a href="#cmd_005frestore"><code>restore</code></a>:
+</p>
+<div class="example">
+<pre class="example">save
+resetmatrix
+setvar pixel (p(0, 0))    // top-left pixel of the frame.
+restore
+
+setcolor pixel
+</pre></div>
+
+<p>Bitwise operations can be used to extract individual color components:
+</p>
+<div class="example">
+<pre class="example">setvar pixel (p(x, y))
+
+if (not(isnan(pixel))) {
+    setvar px_red   (pixel / 0x1000000)
+    setvar px_green (bitand(pixel / 0x10000, 0xFF))
+    setvar px_blue  (bitand(pixel / 0x100, 0xFF))
+    setvar px_alpha (bitand(pixel, 0xFF))
+}
+</pre></div>
+
+<a name="Function-pathlen"></a>
+<h4 class="subsection">3.9.2 Function <code>pathlen</code><span class="pull-right"><a class="anchor hidden-xs" href="#Function-pathlen" aria-hidden="true">#</a> <a class="anchor hidden-xs"href="#toc-Function-pathlen" aria-hidden="true">TOC</a></span></h4>
+
+<p><code>pathlen(n)</code> computes the length of the current path, by adding the
+length of each line segment returned by
+<a href="https://www.cairographics.org/manual/cairo-Paths.html#cairo-copy-path-flat"><code>cairo_copy_path_flat</code></a>.
+</p>
+<p>The function expects an argument <var>n</var>, as the maximum number of line
+segments to add to the length, or <code>0</code> to add all segments.
+</p>
+<table class="cartouche" border="1"><tr><td>
+<p>In this example, <code>pathlen</code> is used to animate the stroke of a
+spiral, in a 5 seconds loop.
+</p>
+<div class="example">
+<pre class="example">M (w / 2) (h / 2)
+
+setvar a -1
+repeat 16 {
+    rcurveto
+        (a * 2 / 3) 0
+        (a * 2 / 3) (a)
+        0 (a)
+
+    setvar a (-sgn(a) * (abs(a) + 10))
+}
+
+setlinewidth 3
+setdash
+    (pathlen(0) * (1 - mod(t / 5, 1)))
+    1e6
+
+setcolor teal
+stroke
+</pre></div>
+
+</td></tr></table>
+
+<span id="func_002drandomg"></span><a name="Function-randomg"></a>
+<h4 class="subsection">3.9.3 Function <code>randomg</code><span class="pull-right"><a class="anchor hidden-xs" href="#Function-randomg" aria-hidden="true">#</a> <a class="anchor hidden-xs"href="#toc-Function-randomg" aria-hidden="true">TOC</a></span></h4>
+
+<p><code>randomg(idx)</code> is similar to the <code>random(idx)</code> function,
+available in <a href="ffmpeg-utils.html#Expression-Evaluation">(ffmpeg-utils)FFmpeg expressions</a>, but its state is global to the frame, instead
+of specific to each expression.
+</p>
+<p>To understand the difference, we need to dive into how
+<code>random(idx)</code> works inside a drawvg script.
+</p>
+<p>First, each expression in FFmpeg has a set of 10 internal variables,
+which can be written with <code>st(idx, value)</code>, and can be read with
+<code>ld(idx)</code>. <var>idx</var> is a value between <code>0</code> and <code>9</code>.
+These variables are initialized to <code>0</code>.
+</p>
+<p>When a drawvg script is parsed, each expression is compiled with
+<a href="https://ffmpeg.org/doxygen/8.0/eval_8h.html#ad3bf8f3330d1fd139de2ca156c313f34"><code>av_expr_parse</code></a>,
+from <a href="https://ffmpeg.org/libavutil.html">libavutil</a>, and these
+compiled expressions are reused for every frame. The changes in the
+internal variables (with <code>st(idx, value)</code>) are visible between
+frames, but they are not shared between expressions.
+</p>
+<table class="cartouche" border="1"><tr><td>
+<p>In this example, the expression for the X coordinate updates its
+internal variable <code>0</code> in every frame:
+</p>
+<div class="example">
+<pre class="example">circle
+    (st(0, mod(ld(0) + 15, w))) // X
+    120                         // Y
+    (ld(0) + 20)                // radius
+
+fill
+</pre></div>
+
+<p><code>st(idx, value)</code> returns the updated value, so it can be used as
+the result of the expression.
+</p>
+<p>The radius is not affected because its internal variable (from
+<code>ld(0)</code>) is not updated by the other expression.
+</p>
+<p>Also, note that this example is just to show how internal variables are
+kept between frames. A better approach to create this animation is to
+use the variables n or t:
+</p>
+<div class="example">
+<pre class="example">circle (mod(n * 15, w)) 120 20
+fill
+</pre></div>
+
+</td></tr></table>
+
+<p>The function <code>random(idx)</code> returns a
+<a href="https://en.wikipedia.org/wiki/Pseudorandom_number_generator">pseudorandom</a>
+value between <code>0</code> and <code>1</code>. <var>idx</var> is the internal variable
+that is used both as the seed and to keep the state of the number
+generator.
+</p>
+<table class="cartouche" border="1"><tr><td>
+<p>The next example uses <code>random(0)</code> to generate a random value for
+the center of a circle:
+</p>
+<div class="example">
+<pre class="example">circle
+    (random(0) * w)
+    (random(0) * h)
+    10
+
+fill
+</pre></div>
+
+<p>The circle in every frame is at a different position, but always on the
+diagonal line of the frame. This happens because the values for the
+coordinates X and Y are identical, since both number generators use the
+same seed.
+</p>
+<p>To distribute the circles over the whole frame we need different seeds
+for each expression. This can be achieved by writing a non-zero value
+(like <code>0xF0F0</code>) to the internal variable of one of expressions, but
+only when its value is <code>0</code>:
+</p>
+<div class="example">
+<pre class="example">circle
+    (random(0) * w)
+    (st(0, if(ld(0), ld(0), 0xF0F0)); random(0) * h)
+    10
+
+fill
+</pre></div>
+
+<p>This approach is only useful if we need completely different positions
+in each frame. In the next example, random values are used to distribute
+many circles over the frame, but the position is fixed. The only change
+over time is the fill color:
+</p>
+<div class="example">
+<pre class="example">repeat 20 {
+    circle
+        (st(0, i + 1e5); random(0) * w)
+        (st(0, i + 1e10); random(0) * h)
+        10
+}
+
+sethsla (t * 60) 0.5 0.5 1
+preserve fill
+
+setcolor black@0.5
+setlinewidth 1
+stroke
+</pre></div>
+
+<p>This is achieved by using a precomputed state before calling <code>random(0)</code>.
+The variable <var>i</var>, updated by <a href="#cmd_005frepeat"><code>repeat</code></a>, is needed to compute
+different states in each iteration.
+</p>
+</td></tr></table>
+
+<p>The <code>randomg(idx)</code> function, which is specific to drawvg scripts,
+is similar to <code>random(idx)</code>, but intended to solve the previous
+problems:
+</p>
+<ul>
+<li> All frames have the same seed.
+</li><li> The state is shared between expressions.
+</li></ul>
+
+<p>The parameter <var>idx</var> has two uses:
+</p>
+<ul>
+<li> The last two bits are the index of an internal state, so it is possible
+to have 4 different number generators.
+
+</li><li> The first call to <code>randomg</code> with a specific index will use the
+argument as the seed for the number generator in that index.
+</li></ul>
+
+<p>In a script like this:
+</p>
+<div class="example">
+<pre class="example">M (randomg(0xFF1)) (randomg(0xFF0))
+l (randomg(0xAA1)) (randomg(0xFF0))
+</pre></div>
+
+<p>There are 4 calls to <code>randomg</code>:
+</p>
+<ol>
+<li> The first call, with the argument <code>0xFF1</code>, uses the internal state
+at index <code>1</code> (because <code>0xFF1</code> modulo <code>4</code> is <code>1</code>).
+
+<p>Since this is the first use of that index, the number generator is
+initialized with the seed <code>0xFF1</code>.
+</p>
+</li><li> The second call has the same behaviour: it initializes the state at
+index <code>0</code> with the value <code>0xFF0</code>.
+
+</li><li> The third call has the argument <code>0xAA1</code>, and it uses index
+<code>1</code>. Since that state is already initialized (with the seed
+<code>0xFF1</code>), the value <code>0xAA1</code> is ignored, and it returns the
+next number.
+
+</li></ol>
+
+<table class="cartouche" border="1"><tr><td>
+<p>This example renders a simple rain animation, moving lines from top to
+bottom.
+</p>
+<p><code>randomg</code> is used to distribute the lines over the frame, and to
+apply different speeds to each one.
+</p>
+<div class="example">
+<pre class="example">rect 0 0 w h
+setcolor midnightblue
+fill
+
+setcolor white
+
+repeat 50 {
+    setvar offset (t * (randomg(0) + 1))
+
+    moveto
+        (mod(randomg(0) + offset / 6, 1) * w)
+        (mod(randomg(0) + offset, 1) * h)
+
+    rlineto 6 36
+
+    setlinewidth (randomg(1) / 2 + 0.2)
+    stroke
+}
+</pre></div>
+
+</td></tr></table>
+
+<a name="Tracing-with-print"></a>
+<h3 class="section">3.10 Tracing with <code>print</code><span class="pull-right"><a class="anchor hidden-xs" href="#Tracing-with-print" aria-hidden="true">#</a> <a class="anchor hidden-xs"href="#toc-Tracing-with-print" aria-hidden="true">TOC</a></span></h3>
+
+<p>It is possible to trace the execution of a drawvg script by printing the
+value of an expression, either with the <a href="#cmd_005fprint"><code>print</code></a> command, or with
+the print function.
+</p>
+<p>In both cases, the values are written to the FFmpeg log.
+</p>
+<p>Printing expressions may have a noticeable impact on the performance, so
+it is preferable to use it only when necessary.
+</p>
+<a name="Function-print"></a>
+<h4 class="subsection">3.10.1 Function print<span class="pull-right"><a class="anchor hidden-xs" href="#Function-print" aria-hidden="true">#</a> <a class="anchor hidden-xs"href="#toc-Function-print" aria-hidden="true">TOC</a></span></h4>
+
+<p>The function <code>print(t)</code> writes the value of t, and returns its
+argument.
+</p>
+<table class="cartouche" border="1"><tr><td>
+<p>Given a line line this:
+</p>
+<div class="example">
+<pre class="example">M (sin(2 * PI * t) * w) 0
+</pre></div>
+
+<p>We can see the values of <code>sin(2 * PI * t)</code> by surrounding it with a
+call to <code>print()</code>:
+</p>
+<div class="example">
+<pre class="example">M (print(sin(2 * PI * t)) * w) 0
+</pre></div>
+
+<p>Executing this script with a 1 second / 8 FPS video shows the expected
+values for the sine function.
+</p>
+<pre class="verbatim">$ ffmpeg \
+    -f lavfi \
+    -i 'color=r=8:d=1, drawvg=M (print(sin(2 * PI * t)) * w) 0' \
+    -f null /dev/null \
+  |&amp; grep 'Eval @'
+
+[Eval @ 0x7f500f502d20] 0.000000
+[Eval @ 0x7f4ff784b420] 0.707107
+[Eval @ 0x7f4ff784ba20] 1.000000
+[Eval @ 0x7f4ff784c020] 0.707107
+[Eval @ 0x7f4ff784c620] 0.000000
+[Eval @ 0x7f4ff784cc20] -0.707107
+[Eval @ 0x7f4ff784d220] -1.000000
+[Eval @ 0x7f4ff784d820] -0.707107
+</pre>
+</td></tr></table>
+
+<span id="Command-print"></span><a name="Command-print-1"></a>
+<h4 class="subsection">3.10.2 Command <code>print</code><span class="pull-right"><a class="anchor hidden-xs" href="#Command-print-1" aria-hidden="true">#</a> <a class="anchor hidden-xs"href="#toc-Command-print-1" aria-hidden="true">TOC</a></span></h4>
+
+<p>The command <a href="#cmd_005fprint"><code>print</code></a> accepts an arbitrary number of arguments, and
+for each one it writes:
+</p>
+<ul>
+<li> The source location (line and column).
+</li><li> The source code of the expression.
+</li><li> The result of evaluating the expression.
+</li></ul>
+
+<p>When there are multiple expressions, they are separated by the <code>|</code>
+character.
+</p>
+<table class="cartouche" border="1"><tr><td>
+<p>The next script prints the position of the <a href="#current-point">current point</a> after the
+<a href="#cmd_005fl"><code>l</code></a> command:
+</p>
+<div class="example">
+<pre class="example">M 10 20
+l 100 100
+print cx cy
+stroke
+</pre></div>
+
+<p>For each frame, it produces this output:
+</p>
+<pre class="verbatim">[3:7] cx = 110.000000 | [3:10] cy = 120.000000
+</pre>
+<p>The next example prints the values of <code>random(0)</code>:
+</p>
+<pre class="verbatim">$ ffmpeg \
+    -f lavfi \
+    -i 'color=r=8:d=1, drawvg=print (random(0))' \
+    -f null /dev/null \
+  |&amp; grep 'drawvg @'
+
+[drawvg @ 0x50a000000180] [1:7] (random(0)) = 0.229731
+[drawvg @ 0x50a000000180] [1:7] (random(0)) = 0.959813
+[drawvg @ 0x50a000000180] [1:7] (random(0)) = 0.071676
+[drawvg @ 0x50a000000180] [1:7] (random(0)) = 0.044600
+[drawvg @ 0x50a000000180] [1:7] (random(0)) = 0.134127
+[drawvg @ 0x50a000000180] [1:7] (random(0)) = 0.320513
+[drawvg @ 0x50a000000180] [1:7] (random(0)) = 0.857675
+[drawvg @ 0x50a000000180] [1:7] (random(0)) = 0.562456
+</pre>
+</td></tr></table>
+
+<a name="Commands-1"></a>
+<h2 class="chapter">4 Commands<span class="pull-right"><a class="anchor hidden-xs" href="#Commands-1" aria-hidden="true">#</a> <a class="anchor hidden-xs"href="#toc-Commands-1" aria-hidden="true">TOC</a></span></h2>
+
+
+
+<span id="cmd_005farc"></span><a name="arc"></a>
+<h3 class="section">4.1 <code>arc</code><span class="pull-right"><a class="anchor hidden-xs" href="#arc" aria-hidden="true">#</a> <a class="anchor hidden-xs"href="#toc-arc" aria-hidden="true">TOC</a></span></h3>
+
+<p><b><code>arc <var>xc</var> <var>yc</var> <var>radius</var> <var>angle1</var> <var>angle2</var></code></b> &nbsp;&nbsp;&nbsp;&mdash; <a href="#implicit-commands"><i>Can be implicit</i></a>
+</p>
+<p>Adds a circular arc of the given <var>radius</var> to the current path. The
+arc is centered at <var>xc, yc</var>, begins at <var>angle1</var> and proceeds
+in the direction of increasing angles to end at <var>angle2</var>.
+</p>
+<p>If there is a <a href="#current-point">current point</a>, a line is added from it to the beginning of
+the arc. If this is not desired, use <a href="#cmd_005fnewpath"><code>newpath</code></a> before <a href="#cmd_005farc"><code>arc</code></a> to clear
+the <a href="#current-point">current point</a>.
+</p>
+<p>See the documentation of the
+<a href="https://www.cairographics.org/manual/cairo-Paths.html#cairo-arc"><code>cairo_arc</code></a>
+function for more details.
+</p>
+<table class="cartouche" border="1"><tr><td>
+<div class="example">
+<pre class="example">arc 120 120 60 0 (3 * PI / 2)
+stroke
+</pre></div>
+
+</td></tr></table>
+
+<span id="cmd_005farcn"></span><a name="arcn"></a>
+<h3 class="section">4.2 <code>arcn</code><span class="pull-right"><a class="anchor hidden-xs" href="#arcn" aria-hidden="true">#</a> <a class="anchor hidden-xs"href="#toc-arcn" aria-hidden="true">TOC</a></span></h3>
+
+<p><b><code>arcn <var>xc</var> <var>yc</var> <var>radius</var> <var>angle1</var> <var>angle2</var></code></b> &nbsp;&nbsp;&nbsp;&mdash; <a href="#implicit-commands"><i>Can be implicit</i></a>
+</p>
+<p>Similar to <a href="#cmd_005farc"><code>arc</code></a>, but it differs in the direction of the arc
+between the two angles.
+</p>
+<p>See the documentation of the
+<a href="https://www.cairographics.org/manual/cairo-Paths.html#cairo-arc-negative"><code>cairo_arc_negative</code></a>
+function for more details.
+</p>
+<table class="cartouche" border="1"><tr><td>
+<p>In this example, both <a href="#cmd_005farc"><code>arc</code></a> and <a href="#cmd_005farcn"><code>arcn</code></a> have the same angles,
+but they render different arcs:
+</p>
+<div class="example">
+<pre class="example">arc  120  90 60 (PI / 2) 0
+
+newpath
+arcn 120 150 60 (PI / 2) 0
+
+stroke
+</pre></div>
+
+</td></tr></table>
+
+<p><a href="#cmd_005fnewpath"><code>newpath</code></a> is needed to prevent a line between the two arcs.
+</p>
+<span id="cmd_005fbreak"></span><a name="break"></a>
+<h3 class="section">4.3 <code>break</code><span class="pull-right"><a class="anchor hidden-xs" href="#break" aria-hidden="true">#</a> <a class="anchor hidden-xs"href="#toc-break" aria-hidden="true">TOC</a></span></h3>
+
+<p><b><code>break</code></b>
+</p>
+<p><a href="#cmd_005fbreak"><code>break</code></a> terminates the execution of the innermost block, either a
+<a href="#cmd_005frepeat"><code>repeat</code></a> loop or a procedure.
+</p>
+<p>If it is used outside of a <a href="#cmd_005frepeat"><code>repeat</code></a> / <a href="#cmd_005fproc"><code>proc</code></a> block, it
+terminates the script for the current frame.
+</p>
+<span id="cmd_005fcall"></span><a name="call"></a>
+<h3 class="section">4.4 <code>call</code><span class="pull-right"><a class="anchor hidden-xs" href="#call" aria-hidden="true">#</a> <a class="anchor hidden-xs"href="#toc-call" aria-hidden="true">TOC</a></span></h3>
+
+<p><b><code>call <var>name</var> <var>args</var>*</code></b>
+</p>
+<p>Invokes a procedure defined by <a href="#cmd_005fproc"><code>proc</code></a>.
+</p>
+<p>See the <a href="#Procedures">Procedures</a> section above for more details.
+</p>
+<span id="cmd_005fcircle"></span><a name="circle"></a>
+<h3 class="section">4.5 <code>circle</code><span class="pull-right"><a class="anchor hidden-xs" href="#circle" aria-hidden="true">#</a> <a class="anchor hidden-xs"href="#toc-circle" aria-hidden="true">TOC</a></span></h3>
+
+<p><b><code>circle <var>xc</var> <var>yc</var> <var>radius</var></code></b> &nbsp;&nbsp;&nbsp;&mdash; <a href="#implicit-commands"><i>Can be implicit</i></a>
+</p>
+<p>Adds a circle of the given <var>radius</var> to the current path. The circle
+is centered at <var>xc, yc</var>. The <a href="#current-point">current point</a> is cleared before and
+after adding the circle.
+</p>
+<p>This is a convenience wrapper for <a href="#cmd_005farc"><code>arc</code></a>. A call to <a href="#cmd_005fcircle"><code>circle</code></a> is
+equivalent to:
+</p>
+<div class="example">
+<pre class="example">newpath
+arc xc yc radius (0) (2 * PI)
+newpath
+</pre></div>
+
+<span id="cmd_005fclip"></span><span id="cmd_005feoclip"></span><a name="clip_002c-eoclip"></a>
+<h3 class="section">4.6 <code>clip</code>, <code>eoclip</code><span class="pull-right"><a class="anchor hidden-xs" href="#clip_002c-eoclip" aria-hidden="true">#</a> <a class="anchor hidden-xs"href="#toc-clip_002c-eoclip" aria-hidden="true">TOC</a></span></h3>
+
+<p><b><code>clip, eoclip</code></b>
+</p>
+<p>Establishes a new clip region by intersecting the current clip region
+with the current path as it would be filled by <a href="#cmd_005ffill"><code>fill</code></a> or
+<a href="#cmd_005feofill"><code>eofill</code></a>.
+</p>
+<p><a href="#cmd_005feoclip"><code>eoclip</code></a> uses the
+<a href="https://www.cairographics.org/manual/cairo-cairo-t.html#CAIRO-FILL-RULE-EVEN-ODD:CAPS">even&ndash;odd
+rule</a>. See <a href="#fill-rules">fill rules</a> for more details.
+</p>
+<p>The path is cleared after updating the clip region, unless the
+<a href="#cmd_005fpreserve"><code>preserve</code></a> command is used before <a href="#cmd_005fclip"><code>clip</code></a> or <a href="#cmd_005feoclip"><code>eoclip</code></a>.
+</p>
+<p>See the documentation of the
+<a href="https://www.cairographics.org/manual/cairo-cairo-t.html#cairo-clip"><code>cairo_clip</code></a>
+function for more details.
+</p>
+<span id="cmd_005fZ"></span><span id="cmd_005fz"></span><span id="cmd_005fclosepath"></span><a name="Z_002c-z_002c-closepath"></a>
+<h3 class="section">4.7 <code>Z</code>, <code>z</code>, <code>closepath</code><span class="pull-right"><a class="anchor hidden-xs" href="#Z_002c-z_002c-closepath" aria-hidden="true">#</a> <a class="anchor hidden-xs"href="#toc-Z_002c-z_002c-closepath" aria-hidden="true">TOC</a></span></h3>
+
+<p><b><code>Z, z, closepath</code></b>
+</p>
+<p>Adds a line segment to the path from the <a href="#current-point">current point</a> to the beginning
+of the current sub-path, and closes this sub-path. The beginning is set by any
+of the <em>move</em> commands (<a href="#cmd_005fM"><code>M</code></a>, <a href="#cmd_005fm"><code>m</code></a>, <a href="#cmd_005fmoveto"><code>moveto</code></a>,
+<a href="#cmd_005frmoveto"><code>rmoveto</code></a>).
+</p>
+<p>See the documentation of the
+<a href="https://www.cairographics.org/manual/cairo-Paths.html#cairo-close-path"><code>cairo_close_path</code></a>
+function for more details.
+</p>
+<span id="cmd_005fcolorstop"></span><a name="colorstop"></a>
+<h3 class="section">4.8 <code>colorstop</code><span class="pull-right"><a class="anchor hidden-xs" href="#colorstop" aria-hidden="true">#</a> <a class="anchor hidden-xs"href="#toc-colorstop" aria-hidden="true">TOC</a></span></h3>
+
+<p><b><code>colorstop <var>offset</var> <var>color</var></code></b> &nbsp;&nbsp;&nbsp;&mdash; <a href="#implicit-commands"><i>Can be implicit</i></a>
+</p>
+<p>Adds a color stop to a gradient pattern.
+</p>
+<p><var>offset</var> is a value between <code>0</code> and <code>1</code>, and it specifies
+the location along the gradient&rsquo;s control vector.
+</p>
+<p>This command must be executed after <a href="#cmd_005flineargrad"><code>lineargrad</code></a> or
+<a href="#cmd_005fradialgrad"><code>radialgrad</code></a>.
+</p>
+<p>Color stops can be added in any number of calls to <a href="#cmd_005fcolorstop"><code>colorstop</code></a>. In
+the next example, the 3 blocks define the same gradient:
+</p>
+<div class="example">
+<pre class="example">// 1
+colorstop 0.0 red
+colorstop 0.5 green
+colorstop 1.0 blue
+
+// 2
+colorstop 0 red 0.5 green
+colorstop 1 blue
+
+// 3
+colorstop 0 red 0.5 green 1 blue
+</pre></div>
+
+<p>See the documentation of the
+<a href="https://www.cairographics.org/manual/cairo-cairo-pattern-t.html#cairo-pattern-add-color-stop-rgba"><code>cairo_pattern_add_color_stop_rgba</code></a>
+function for more details.
+</p>
+<table class="cartouche" border="1"><tr><td>
+<p>In this example, color stops are added in a <a href="#cmd_005frepeat"><code>repeat</code></a> loop.
+</p>
+<div class="example">
+<pre class="example">lineargrad 0 0 w h
+
+repeat 6 {
+    defhsla s (i * 60) 0.8 0.5 1
+    colorstop (i / 5) s
+}
+
+rect 0 0 w h
+fill
+</pre></div>
+
+<p>It is possible to avoid transitions between color stops by repeating the
+same color in two stops:
+</p>
+<div class="example">
+<pre class="example">lineargrad 0 0 w h
+
+repeat 6 {
+    defhsla s (i * 60) 0.8 0.5 1
+    colorstop (i / 5) s
+    colorstop ((i + 1) / 5) s
+}
+
+rect 0 0 w h
+fill
+</pre></div>
+
+</td></tr></table>
+
+<span id="cmd_005fC"></span><span id="cmd_005fcurveto"></span><a name="C_002c-curveto"></a>
+<h3 class="section">4.9 <code>C</code>, <code>curveto</code><span class="pull-right"><a class="anchor hidden-xs" href="#C_002c-curveto" aria-hidden="true">#</a> <a class="anchor hidden-xs"href="#toc-C_002c-curveto" aria-hidden="true">TOC</a></span></h3>
+
+<p><b><code>C, curveto <var>x1</var> <var>y1</var> <var>x2</var> <var>y2</var> <var>x</var> <var>y</var></code></b> &nbsp;&nbsp;&nbsp;&mdash; <a href="#implicit-commands"><i>Can be implicit</i></a>
+</p>
+<p>Draw a cubic Bézier curve from the <a href="#current-point">current point</a> to the <em>end point</em>
+specified by <var>x, y</var>. The <em>start control point</em> is specified by
+<var>x1, y1</var> and the <em>end control point</em> is specified by <var>x2, y2</var>.
+</p>
+
+
+<p>The behaviour is identical to the <a href="#cmd_005fC"><code>C</code></a> command in <a href="https://developer.mozilla.org/en-US/docs/Web/SVG/Reference/Element/path">SVG&rsquo;s <code>&lt;path&gt;</code></a>. For more
+details, see <a href="https://developer.mozilla.org/en-US/docs/Web/SVG/Reference/Attribute/d#cubic_b%C3%A9zier_curve">Cubic Bézier Curve on MDN</a>, and the <a href="https://developer.mozilla.org/en-US/docs/Web/SVG/Tutorials/SVG_from_scratch/Paths#curve_commands">Curve Commands section of the Paths tutorial on MDN</a>.
+</p>
+<table class="cartouche" border="1"><tr><td>
+<div class="example">
+<pre class="example">moveto 20 20
+
+curveto
+    0 (h / 2)           // start control point
+    w (h / 2)           // end control point
+    (w - 20) (h - 20)   // end point
+
+stroke
+</pre></div>
+
+</td></tr></table>
+
+<span id="cmd_005fc"></span><span id="cmd_005frcurveto"></span><a name="c_002c-rcurveto"></a>
+<h3 class="section">4.10 <code>c</code>, <code>rcurveto</code><span class="pull-right"><a class="anchor hidden-xs" href="#c_002c-rcurveto" aria-hidden="true">#</a> <a class="anchor hidden-xs"href="#toc-c_002c-rcurveto" aria-hidden="true">TOC</a></span></h3>
+
+<p><b><code>c, rcurveto <var>dx1</var> <var>dy1</var> <var>dx2</var> <var>dy2</var> <var>dx</var> <var>dy</var></code></b> &nbsp;&nbsp;&nbsp;&mdash; <a href="#implicit-commands"><i>Can be implicit</i></a>
+</p>
+<p>Like <a href="#cmd_005fcurveto"><code>curveto</code></a>, but the coordinates are relative to the <a href="#current-point">current point</a>.
+</p>
+<span id="cmd_005fdefhsla"></span><a name="defhsla"></a>
+<h3 class="section">4.11 <code>defhsla</code><span class="pull-right"><a class="anchor hidden-xs" href="#defhsla" aria-hidden="true">#</a> <a class="anchor hidden-xs"href="#toc-defhsla" aria-hidden="true">TOC</a></span></h3>
+
+<p><b><code>defhsla varname <var>h</var> <var>s</var> <var>l</var> <var>a</var></code></b>
+</p>
+<p>Similar to <a href="#cmd_005fsethsla"><code>sethsla</code></a>, but instead of establishing the color for
+stroke and fill operations, the computed color is assigned to the
+variable <var>varname</var>.
+</p>
+<p><var>varname</var> can then be used as a color for <a href="#cmd_005fsetcolor"><code>setcolor</code></a> and
+<a href="#cmd_005fcolorstop"><code>colorstop</code></a>.
+</p>
+<p>See <a href="#cmd_005fsethsla"><code>sethsla</code></a> for more details on how the color is computed.
+</p>
+<span id="cmd_005fdefrgba"></span><a name="defrgba"></a>
+<h3 class="section">4.12 <code>defrgba</code><span class="pull-right"><a class="anchor hidden-xs" href="#defrgba" aria-hidden="true">#</a> <a class="anchor hidden-xs"href="#toc-defrgba" aria-hidden="true">TOC</a></span></h3>
+
+<p><b><code>defrgba varname <var>r</var> <var>g</var> <var>b</var> <var>a</var></code></b>
+</p>
+<p>Computes a color from the <em>red</em>, <em>green</em>, <em>blue</em>, and
+<em>alpha</em> components, and assigns it to the variable <var>varname</var>.
+</p>
+<p>All components are values between <code>0</code> and <code>1</code>. Values outside
+that range are clamped to it.
+</p>
+<span id="cmd_005fellipse"></span><a name="ellipse"></a>
+<h3 class="section">4.13 <code>ellipse</code><span class="pull-right"><a class="anchor hidden-xs" href="#ellipse" aria-hidden="true">#</a> <a class="anchor hidden-xs"href="#toc-ellipse" aria-hidden="true">TOC</a></span></h3>
+
+<p><b><code>ellipse <var>cx</var> <var>cy</var> <var>rx</var> <var>ry</var></code></b> &nbsp;&nbsp;&nbsp;&mdash; <a href="#implicit-commands"><i>Can be implicit</i></a>
+</p>
+<p>Adds an ellipse to the current path. Similar to <a href="#cmd_005fcircle"><code>circle</code></a>, but it is
+possible to use different radius for both axes.
+</p>
+<table class="cartouche" border="1"><tr><td>
+<pre class="verbatim">ellipse 120 120 75 50
+stroke
+</pre>
+</td></tr></table>
+
+<span id="cmd_005ffill"></span><span id="cmd_005feofill"></span><a name="fill_002c-eofill"></a>
+<h3 class="section">4.14 <code>fill</code>, <code>eofill</code><span class="pull-right"><a class="anchor hidden-xs" href="#fill_002c-eofill" aria-hidden="true">#</a> <a class="anchor hidden-xs"href="#toc-fill_002c-eofill" aria-hidden="true">TOC</a></span></h3>
+
+<p><b><code>fill, eofill</code></b>
+</p>
+<p>Fill the current path, using the <a href="#current-pattern">current pattern</a> (either
+a solid color or a gradient).
+</p>
+<p><a href="#cmd_005feofill"><code>eofill</code></a> uses the
+<a href="https://www.cairographics.org/manual/cairo-cairo-t.html#CAIRO-FILL-RULE-EVEN-ODD:CAPS">even&ndash;odd
+rule</a>. See <a href="#fill-rules">fill rules</a> for more details.
+</p>
+<p>The path is cleared after the operation, unless the <a href="#cmd_005fpreserve"><code>preserve</code></a>
+command is used before <a href="#cmd_005ffill"><code>fill</code></a> or <a href="#cmd_005feofill"><code>eofill</code></a>.
+</p>
+<p>See the documentation of the
+<a href="https://www.cairographics.org/manual/cairo-cairo-t.html#cairo-fill"><code>cairo_fill</code></a>
+function for more details.
+</p>
+<span id="cmd_005fgetmetadata"></span><a name="getmetadata"></a>
+<h3 class="section">4.15 <code>getmetadata</code><span class="pull-right"><a class="anchor hidden-xs" href="#getmetadata" aria-hidden="true">#</a> <a class="anchor hidden-xs"href="#toc-getmetadata" aria-hidden="true">TOC</a></span></h3>
+
+<p><b><code>getmetadata <var>varname</var> <var>key</var></code></b>
+</p>
+<p>Get the value of a metadata entry created by another filter, and assign
+it to the variable <var>varname</var>.
+</p>
+<p>If there is no metadata entry for <var>key</var>, or its value is not a
+number, <var>varname</var> is set to
+<a href="https://en.wikipedia.org/wiki/NaN"><code>NaN</code></a>.
+</p>
+<p>See the <a href="#Frame-Metadata">Frame Metadata</a> section above for an
+example.
+</p>
+<span id="cmd_005fH"></span><span id="cmd_005fh"></span><a name="H_002c-h"></a>
+<h3 class="section">4.16 <code>H</code>, <code>h</code><span class="pull-right"><a class="anchor hidden-xs" href="#H_002c-h" aria-hidden="true">#</a> <a class="anchor hidden-xs"href="#toc-H_002c-h" aria-hidden="true">TOC</a></span></h3>
+
+<p><b><code>H, h <var>x</var></code></b> &nbsp;&nbsp;&nbsp;&mdash; <a href="#implicit-commands"><i>Can be implicit</i></a>
+</p>
+<p>Draw a horizontal line from the <a href="#current-point">current point</a> to x.
+</p>
+<p>The coordinate for <a href="#cmd_005fH"><code>H</code></a> is absolute, and for <a href="#cmd_005fh"><code>h</code></a> it is relative
+to the <a href="#current-point">current point</a>.
+</p>
+<span id="cmd_005fif"></span><a name="if"></a>
+<h3 class="section">4.17 <code>if</code><span class="pull-right"><a class="anchor hidden-xs" href="#if" aria-hidden="true">#</a> <a class="anchor hidden-xs"href="#toc-if" aria-hidden="true">TOC</a></span></h3>
+
+<p><b><code>if <var>condition</var> { <var>block</var> }</code></b>
+</p>
+<p>Executes a block if the value of <var>condition</var> is not zero, and a
+finite number (unlike
+<a href="https://en.wikipedia.org/wiki/NaN"><code>NaN</code></a>).
+</p>
+<p>See the <a href="#comp_002doperators">Comparison and Logical Operators</a> section
+above for more details on how to write conditional expressions.
+</p>
+<span id="cmd_005flineargrad"></span><a name="lineargrad"></a>
+<h3 class="section">4.18 <code>lineargrad</code><span class="pull-right"><a class="anchor hidden-xs" href="#lineargrad" aria-hidden="true">#</a> <a class="anchor hidden-xs"href="#toc-lineargrad" aria-hidden="true">TOC</a></span></h3>
+
+<p><b><code>lineargrad <var>x0</var> <var>y0</var> <var>x1</var> <var>y1</var></code></b>
+</p>
+<p>Set the <a href="#current-pattern">current pattern</a> to a new linear gradient, along
+the line from the coordinates <var>x0, y0</var> to <var>x1, y1</var>.
+</p>
+<p>This gradient can be used for stroke and fill operations.
+</p>
+<p>Use <a href="#cmd_005fcolorstop"><code>colorstop</code></a> to set the color for each position in the gradient.
+</p>
+<span id="cmd_005fL"></span><span id="cmd_005flineto"></span><a name="L_002c-lineto"></a>
+<h3 class="section">4.19 <code>L</code>, <code>lineto</code><span class="pull-right"><a class="anchor hidden-xs" href="#L_002c-lineto" aria-hidden="true">#</a> <a class="anchor hidden-xs"href="#toc-L_002c-lineto" aria-hidden="true">TOC</a></span></h3>
+
+<p><b><code>L, lineto <var>x</var> <var>y</var></code></b> &nbsp;&nbsp;&nbsp;&mdash; <a href="#implicit-commands"><i>Can be implicit</i></a>
+</p>
+<p>Draw a line from the <a href="#current-point">current point</a> to the coordinates at <var>x, y</var>.
+</p>
+<p>See the documentation of the
+<a href="https://www.cairographics.org/manual/cairo-Paths.html#cairo-line-to"><code>cairo_line_to</code></a>
+function for more details.
+</p>
+<span id="cmd_005fl"></span><span id="cmd_005frlineto"></span><a name="l_002c-rlineto"></a>
+<h3 class="section">4.20 <code>l</code>, <code>rlineto</code><span class="pull-right"><a class="anchor hidden-xs" href="#l_002c-rlineto" aria-hidden="true">#</a> <a class="anchor hidden-xs"href="#toc-l_002c-rlineto" aria-hidden="true">TOC</a></span></h3>
+
+<p><b><code>l, rlineto <var>dx</var> <var>dy</var></code></b> &nbsp;&nbsp;&nbsp;&mdash; <a href="#implicit-commands"><i>Can be implicit</i></a>
+</p>
+<p>Like <a href="#cmd_005flineto"><code>lineto</code></a>, but the coordinates are relative to the <a href="#current-point">current point</a>.
+</p>
+<span id="cmd_005fM"></span><span id="cmd_005fmoveto"></span><a name="M_002c-moveto"></a>
+<h3 class="section">4.21 <code>M</code>, <code>moveto</code><span class="pull-right"><a class="anchor hidden-xs" href="#M_002c-moveto" aria-hidden="true">#</a> <a class="anchor hidden-xs"href="#toc-M_002c-moveto" aria-hidden="true">TOC</a></span></h3>
+
+<p><b><code>M, moveto <var>x</var> <var>y</var></code></b> &nbsp;&nbsp;&nbsp;&mdash; <a href="#implicit-commands"><i>Can be implicit</i></a>
+</p>
+<p>Begin a new sub-path, and set the <a href="#current-point">current point</a> to <var>x, y</var>.
+</p>
+<span id="cmd_005fm"></span><span id="cmd_005frmoveto"></span><a name="m_002c-rmoveto"></a>
+<h3 class="section">4.22 <code>m</code>, <code>rmoveto</code><span class="pull-right"><a class="anchor hidden-xs" href="#m_002c-rmoveto" aria-hidden="true">#</a> <a class="anchor hidden-xs"href="#toc-m_002c-rmoveto" aria-hidden="true">TOC</a></span></h3>
+
+<p><b><code>m, rmoveto <var>dx</var> <var>dy</var></code></b> &nbsp;&nbsp;&nbsp;&mdash; <a href="#implicit-commands"><i>Can be implicit</i></a>
+</p>
+<p>Like <a href="#cmd_005fmoveto"><code>moveto</code></a>, but the coordinates are relative to the <a href="#current-point">current point</a>.
+</p>
+<span id="cmd_005fnewpath"></span><a name="newpath"></a>
+<h3 class="section">4.23 <code>newpath</code><span class="pull-right"><a class="anchor hidden-xs" href="#newpath" aria-hidden="true">#</a> <a class="anchor hidden-xs"href="#toc-newpath" aria-hidden="true">TOC</a></span></h3>
+
+<p><b><code>newpath</code></b>
+</p>
+<p>Begin a new sub-path. Like <a href="#cmd_005fmoveto"><code>moveto</code></a>, but there is no
+<a href="#current-point">current point</a> after it.
+</p>
+<table class="cartouche" border="1"><tr><td>
+<p>In the next example, <a href="#cmd_005fnewpath"><code>newpath</code></a> is used in the path on the right to
+prevent the line connecting both arcs.
+</p>
+<pre class="verbatim">setlinewidth 3
+
+setcolor skyblue
+arcn 70 90 20 0 (PI)
+arc 70 150 20 0 (PI)
+stroke
+
+setcolor seagreen
+arcn 170 90 20 0 (PI)
+newpath
+arc 170 150 20 0 (PI)
+stroke
+</pre>
+</td></tr></table>
+
+<span id="cmd_005fpreserve"></span><a name="preserve"></a>
+<h3 class="section">4.24 <code>preserve</code><span class="pull-right"><a class="anchor hidden-xs" href="#preserve" aria-hidden="true">#</a> <a class="anchor hidden-xs"href="#toc-preserve" aria-hidden="true">TOC</a></span></h3>
+
+<p><b><code>preserve</code></b>
+</p>
+<p>Indicates that the next operation to fill, stroke, or clip, must
+preserve the path, so the same path can be used in multiple operations.
+</p>
+<p>It has effect on these commands:
+</p>
+<ul>
+<li> <a href="#cmd_005fclip"><code>clip</code></a>
+</li><li> <a href="#cmd_005feoclip"><code>eoclip</code></a>
+</li><li> <a href="#cmd_005feofill"><code>eofill</code></a>
+</li><li> <a href="#cmd_005ffill"><code>fill</code></a>
+</li><li> <a href="#cmd_005fstroke"><code>stroke</code></a>
+</li></ul>
+
+<p>The script can contain any command between <a href="#cmd_005fpreserve"><code>preserve</code></a> and the
+associated operation. This allows modifying other properties, like the
+current color.
+</p>
+<table class="cartouche" border="1"><tr><td>
+<p>In this example, the same path is used for both <a href="#cmd_005ffill"><code>fill</code></a> and
+<a href="#cmd_005fstroke"><code>stroke</code></a>, but with different colors.
+</p>
+<pre class="verbatim">circle (w / 2) (h / 2) (w / 3)
+
+setcolor skyblue
+preserve fill
+
+setlinewidth 10
+setcolor seagreen
+stroke
+</pre>
+</td></tr></table>
+
+<p><a href="#cmd_005fpreserve"><code>preserve</code></a> can be called multiple times, if the same path has to be
+used in 3 or more operations.
+</p>
+<table class="cartouche" border="1"><tr><td>
+<p>In this example, the path created by <a href="#cmd_005fcircle"><code>circle</code></a> is used by
+<a href="#cmd_005ffill"><code>fill</code></a>, <a href="#cmd_005fstroke"><code>stroke</code></a>, and <a href="#cmd_005fclip"><code>clip</code></a>. After <a href="#cmd_005fclip"><code>clip</code></a>, the
+path is cleared.
+</p>
+<pre class="verbatim">circle 100 100 50
+
+preserve fill
+preserve stroke
+clip
+</pre>
+</td></tr></table>
+
+<span id="cmd_005fprint"></span><a name="print"></a>
+<h3 class="section">4.25 <code>print</code><span class="pull-right"><a class="anchor hidden-xs" href="#print" aria-hidden="true">#</a> <a class="anchor hidden-xs"href="#toc-print" aria-hidden="true">TOC</a></span></h3>
+
+<p><b><code>print <var>expr</var></code></b> &nbsp;&nbsp;&nbsp;&mdash; <a href="#implicit-commands"><i>Can be implicit</i></a>
+</p>
+<p>Print its arguments to the FFmpeg log.
+</p>
+<p>See the <a href="#Command-print">Command print</a> section above for more details.
+</p>
+<span id="cmd_005fproc"></span><a name="proc"></a>
+<h3 class="section">4.26 <code>proc</code><span class="pull-right"><a class="anchor hidden-xs" href="#proc" aria-hidden="true">#</a> <a class="anchor hidden-xs"href="#toc-proc" aria-hidden="true">TOC</a></span></h3>
+
+<p><b><code>proc <var>name</var> <var>params</var>* { <var>block</var> }</code></b>
+</p>
+<p>Assign the block and the parameters for the procedure <var>name</var>. The
+procedure can be called multiple times with the <a href="#cmd_005fcall"><code>call</code></a> command.
+</p>
+<p>See the <a href="#Procedures">Procedures</a> section above for more details.
+</p>
+<span id="cmd_005fQ"></span><a name="Q"></a>
+<h3 class="section">4.27 <code>Q</code><span class="pull-right"><a class="anchor hidden-xs" href="#Q" aria-hidden="true">#</a> <a class="anchor hidden-xs"href="#toc-Q" aria-hidden="true">TOC</a></span></h3>
+
+<p><b><code>Q x1 y1 <var>x</var> <var>y</var></code></b>
+</p>
+<p>Draw a quadratic Bézier curve from the <a href="#current-point">current point</a> to the <em>end
+point</em> specified by <var>x, y</var>. The <em>control point</em> is specified by
+<var>x1, y1</var>.
+</p>
+
+<p>The behaviour is identical to the <code>Q</code> command in <a href="https://developer.mozilla.org/en-US/docs/Web/SVG/Reference/Element/path">SVG&rsquo;s <code>&lt;path&gt;</code></a>. For more
+details, see <a href="https://developer.mozilla.org/en-US/docs/Web/SVG/Reference/Attribute/d#quadratic_b%C3%A9zier_curve">Quadratic Bézier curve on MDN</a>, and the <a href="https://developer.mozilla.org/en-US/docs/Web/SVG/Tutorials/SVG_from_scratch/Paths#curve_commands">Curve Commands section of the Paths tutorial on MDN</a>.
+</p>
+<table class="cartouche" border="1"><tr><td>
+<pre class="verbatim">moveto 20 20
+
+Q
+    0 h                 // control point
+    (w - 20) (h - 20)   // end point
+
+stroke
+</pre>
+</td></tr></table>
+
+<span id="cmd_005fq"></span><a name="q"></a>
+<h3 class="section">4.28 <code>q</code><span class="pull-right"><a class="anchor hidden-xs" href="#q" aria-hidden="true">#</a> <a class="anchor hidden-xs"href="#toc-q" aria-hidden="true">TOC</a></span></h3>
+
+<p><b><code>q <var>dx1</var> <var>dy1</var> <var>dx</var> <var>dy</var></code></b>
+</p>
+<p>Like <a href="#cmd_005fQ"><code>Q</code></a>, but the coordinates are relative to the <a href="#current-point">current point</a>.
+</p>
+<span id="cmd_005fradialgrad"></span><a name="radialgrad"></a>
+<h3 class="section">4.29 <code>radialgrad</code><span class="pull-right"><a class="anchor hidden-xs" href="#radialgrad" aria-hidden="true">#</a> <a class="anchor hidden-xs"href="#toc-radialgrad" aria-hidden="true">TOC</a></span></h3>
+
+<p><b><code>radialgrad <var>cx0</var> <var>cy0</var> <var>radius0</var> <var>cx1</var> <var>cy1</var> <var>radius1</var></code></b>
+</p>
+<p>Creates a new radial gradient between the two circles defined by
+<var>cx0 cy0 radius0</var> and <var>cx1 cy1 radius1</var>. Each set of arguments
+is the coordinates of the center and the radius.
+</p>
+<p>This gradient can be used for stroke and fill operations.
+</p>
+<p>Use <a href="#cmd_005fcolorstop"><code>colorstop</code></a> to set the color for each position in the gradient.
+</p>
+<table class="cartouche" border="1"><tr><td>
+<p>The animation in the next example shows how the two circles defined in
+the <a href="#cmd_005fradialgrad"><code>radialgrad</code></a> arguments interact with each other.
+</p>
+<p>The red circle represent the circle for the <var>cx0 cy0 radius0</var>
+arguments, and the yellow circle is the one for the
+<var>cx1 cy1 radius1</var> arguments.
+</p>
+<pre class="verbatim">setvar cx0 (mod(t * 30, w))
+setvar cy0 120
+setvar radius0 20
+
+setvar cx1 120
+setvar cy1 120
+setvar radius1 70
+
+radialgrad
+    cx0 cy0 radius0
+    cx1 cy1 radius1
+
+colorstop
+    0 lightblue
+    1 darkblue
+
+// Fill the frame with the gradient.
+rect 0 0 w h
+fill
+
+// Draw inner circle.
+circle cx0 cy0 radius0
+setcolor red
+stroke
+
+// Draw outer circle.
+circle cx1 cy1 radius1
+setcolor yellow
+stroke
+</pre>
+</td></tr></table>
+
+<span id="cmd_005frect"></span><a name="rect"></a>
+<h3 class="section">4.30 <code>rect</code><span class="pull-right"><a class="anchor hidden-xs" href="#rect" aria-hidden="true">#</a> <a class="anchor hidden-xs"href="#toc-rect" aria-hidden="true">TOC</a></span></h3>
+
+<p><b><code>rect <var>x</var> <var>y</var> <var>width</var> <var>height</var></code></b>
+</p>
+<p>Adds a rectangle of the given size (<var>width</var> × <var>height</var>), at
+position <var>x, y</var>, to the current path. The <a href="#current-point">current point</a> is cleared
+before and after adding the rectangle.
+</p>
+<p>See the documentation of the
+<a href="https://www.cairographics.org/manual/cairo-Paths.html#cairo-rectangle"><code>cairo_rectangle</code></a>
+function for more details.
+</p>
+<span id="cmd_005frepeat"></span><a name="repeat"></a>
+<h3 class="section">4.31 <code>repeat</code><span class="pull-right"><a class="anchor hidden-xs" href="#repeat" aria-hidden="true">#</a> <a class="anchor hidden-xs"href="#toc-repeat" aria-hidden="true">TOC</a></span></h3>
+
+<p><b><code>repeat <var>count</var> { <var>block</var> }</code></b>
+</p>
+<p>Executes a block the number of times indicated by <var>count</var>.
+</p>
+<p>In each iteration, the variable <var>i</var> is used as a
+<a href="https://en.wikipedia.org/wiki/For_loop#Loop_counters">loop
+counter</a>. It takes the values from <code>0</code> to <code>count - 1</code>. When
+the loop is terminated, the variable is restored to the value before
+starting the loop.
+</p>
+<p>If <var>count</var> is less than <code>1</code>, or it is not a finite number
+(like <a href="https://en.wikipedia.org/wiki/NaN"><code>NaN</code></a>), the block is
+not executed.
+</p>
+<span id="cmd_005fresetclip"></span><a name="resetclip"></a>
+<h3 class="section">4.32 <code>resetclip</code><span class="pull-right"><a class="anchor hidden-xs" href="#resetclip" aria-hidden="true">#</a> <a class="anchor hidden-xs"href="#toc-resetclip" aria-hidden="true">TOC</a></span></h3>
+
+<p><b><code>resetclip</code></b>
+</p>
+<p>Reset the current clip region to its original state, covering the whole
+frame.
+</p>
+<p>See the documentation of the
+<a href="https://www.cairographics.org/manual/cairo-cairo-t.html#cairo-reset-clip"><code>cairo_reset_clip</code></a>
+function for more details.
+</p>
+<span id="cmd_005fresetdash"></span><a name="resetdash"></a>
+<h3 class="section">4.33 <code>resetdash</code><span class="pull-right"><a class="anchor hidden-xs" href="#resetdash" aria-hidden="true">#</a> <a class="anchor hidden-xs"href="#toc-resetdash" aria-hidden="true">TOC</a></span></h3>
+
+<p><b><code>resetdash</code></b>
+</p>
+<p>Disable the dash pattern to be used by <a href="#cmd_005fstroke"><code>stroke</code></a>. This reverts any
+change made by <a href="#cmd_005fsetdash"><code>setdash</code></a> and <a href="#cmd_005fsetdashoffset"><code>setdashoffset</code></a>.
+</p>
+<p>It calls
+<a href="https://www.cairographics.org/manual/cairo-cairo-t.html#cairo-set-dash"><code>cairo_set_dash</code></a>
+with <code>num_dashes</code> set to <code>0</code>.
+</p>
+<span id="cmd_005fresetmatrix"></span><a name="resetmatrix"></a>
+<h3 class="section">4.34 <code>resetmatrix</code><span class="pull-right"><a class="anchor hidden-xs" href="#resetmatrix" aria-hidden="true">#</a> <a class="anchor hidden-xs"href="#toc-resetmatrix" aria-hidden="true">TOC</a></span></h3>
+
+<p><b><code>resetmatrix</code></b>
+</p>
+<p>Resets the current <a href="#transformation-matrix">transformation matrix</a>.
+</p>
+<span id="cmd_005frestore"></span><a name="restore"></a>
+<h3 class="section">4.35 <code>restore</code><span class="pull-right"><a class="anchor hidden-xs" href="#restore" aria-hidden="true">#</a> <a class="anchor hidden-xs"href="#toc-restore" aria-hidden="true">TOC</a></span></h3>
+
+<p><b><code>restore</code></b>
+</p>
+<p>Restores the state saved by a preceding call to <a href="#cmd_005fsave"><code>save</code></a>.
+</p>
+<p>For more details, see the <a href="#State-Stack">State Stack</a> section above, and the
+<a href="https://www.cairographics.org/manual/cairo-cairo-t.html#cairo-restore"><code>cairo_restore</code></a>
+function.
+</p>
+<span id="cmd_005frotate"></span><a name="rotate"></a>
+<h3 class="section">4.36 <code>rotate</code><span class="pull-right"><a class="anchor hidden-xs" href="#rotate" aria-hidden="true">#</a> <a class="anchor hidden-xs"href="#toc-rotate" aria-hidden="true">TOC</a></span></h3>
+
+<p><b><code>rotate <var>angle</var></code></b>
+</p>
+<p>Modifies the current <a href="#transformation-matrix">transformation matrix</a> by rotating the user-space
+axes by <var>angle</var> radians.
+</p>
+<p>See the documentation of the
+<a href="https://www.cairographics.org/manual/cairo-Transformations.html#cairo-rotate"><code>cairo_rotate</code></a>
+function for more details.
+</p>
+<table class="cartouche" border="1"><tr><td>
+<p>In this example:
+</p>
+<ul>
+<li> <a href="#cmd_005fscalexy"><code>scalexy</code></a> maps the coordinates to a 1x1 frame.
+</li><li> <a href="#cmd_005ftranslate"><code>translate</code></a> put <code>0, 0</code> at the center of the frame.
+</li><li> <a href="#cmd_005frotate"><code>rotate</code></a> rotates 45°.
+</li><li> <a href="#cmd_005fresetmatrix"><code>resetmatrix</code></a> reverts the transformations before <a href="#cmd_005fstroke"><code>stroke</code></a>, so the
+line width is not affected by the scale.
+</li></ul>
+
+<pre class="verbatim">scalexy w h
+translate 0.5 0.5
+rotate (PI / 4)
+rect -0.25 -0.25 0.5 0.5
+resetmatrix
+stroke
+</pre>
+</td></tr></table>
+
+<span id="cmd_005froundedrect"></span><a name="roundedrect"></a>
+<h3 class="section">4.37 <code>roundedrect</code><span class="pull-right"><a class="anchor hidden-xs" href="#roundedrect" aria-hidden="true">#</a> <a class="anchor hidden-xs"href="#toc-roundedrect" aria-hidden="true">TOC</a></span></h3>
+
+<p><b><code>roundedrect <var>x</var> <var>y</var> <var>width</var> <var>height</var> <var>radius</var></code></b> &nbsp;&nbsp;&nbsp;&mdash; <a href="#implicit-commands"><i>Can be implicit</i></a>
+</p>
+<p>Like <a href="#cmd_005frect"><code>rect</code></a>, but a circular arc is used for the corners.
+</p>
+<table class="cartouche" border="1"><tr><td>
+<p>The next example shows the same rectangle, with different values for the
+corner radius.
+</p>
+<p>The radius is computed by multiplying <var>i</var> (the
+<a href="https://en.wikipedia.org/wiki/For_loop#Loop_counters">loop counter</a>) by
+<code>4.5</code>. This number is chosen to make the last shape a perfect circle.
+</p>
+<div class="example">
+<pre class="example">repeat 9 {
+    roundedrect
+        (mod(i, 3) * 80 + 5)     // x
+        (floor(i / 3) * 80 + 5)  // y
+        70 70                    // size
+        (i * 4.5)                // radius
+}
+
+stroke
+</pre></div>
+
+</td></tr></table>
+
+<span id="cmd_005fsave"></span><a name="save"></a>
+<h3 class="section">4.38 <code>save</code><span class="pull-right"><a class="anchor hidden-xs" href="#save" aria-hidden="true">#</a> <a class="anchor hidden-xs"href="#toc-save" aria-hidden="true">TOC</a></span></h3>
+
+<p><b><code>save</code></b>
+</p>
+<p>Saves a copy of the current state on an internal stack. This copy can be
+restored later with <a href="#cmd_005frestore"><code>restore</code></a>.
+</p>
+<p>For more details, see the <a href="#State-Stack">State Stack</a> section above, and the
+<a href="https://www.cairographics.org/manual/cairo-cairo-t.html#cairo-save"><code>cairo_save</code></a>
+function.
+</p>
+<span id="cmd_005fscale"></span><a name="scale"></a>
+<h3 class="section">4.39 <code>scale</code><span class="pull-right"><a class="anchor hidden-xs" href="#scale" aria-hidden="true">#</a> <a class="anchor hidden-xs"href="#toc-scale" aria-hidden="true">TOC</a></span></h3>
+
+<p><b><code>scale <var>sxy</var></code></b>
+</p>
+<p>Similar to <a href="#cmd_005fscalexy"><code>scalexy</code></a>, but the same value is used for both axes. It
+is equivalent to:
+</p>
+<p><b><code>scalexy <var>sxy</var> <var>sxy</var></code></b>
+</p>
+<span id="cmd_005fscalexy"></span><a name="scalexy"></a>
+<h3 class="section">4.40 <code>scalexy</code><span class="pull-right"><a class="anchor hidden-xs" href="#scalexy" aria-hidden="true">#</a> <a class="anchor hidden-xs"href="#toc-scalexy" aria-hidden="true">TOC</a></span></h3>
+
+<p><b><code>scalexy <var>sx</var> <var>sy</var></code></b>
+</p>
+<p>Modifies the current <a href="#transformation-matrix">transformation matrix</a> by scaling the X and Y
+user-space axes by <var>sx</var> and <var>sy</var> respectively.
+</p>
+<p>See the documentation of the
+<a href="https://www.cairographics.org/manual/cairo-Transformations.html#cairo-scale"><code>cairo_scale</code></a>
+function for more details.
+</p>
+<p>See <a href="#cmd_005frotate"><code>rotate</code></a> for an example on combining multiple transformations.
+</p>
+<span id="cmd_005fsetcolor"></span><a name="setcolor"></a>
+<h3 class="section">4.41 <code>setcolor</code><span class="pull-right"><a class="anchor hidden-xs" href="#setcolor" aria-hidden="true">#</a> <a class="anchor hidden-xs"href="#toc-setcolor" aria-hidden="true">TOC</a></span></h3>
+
+<p><b><code>setcolor <var>color</var></code></b>
+</p>
+<p>Set a solid color as the <a href="#current-pattern">current pattern</a> for stroke and fill operations
+</p>
+<p>See the <a href="#Colors">Colors</a> section above for more details.
+</p>
+<span id="cmd_005fsetdash"></span><a name="setdash"></a>
+<h3 class="section">4.42 <code>setdash</code><span class="pull-right"><a class="anchor hidden-xs" href="#setdash" aria-hidden="true">#</a> <a class="anchor hidden-xs"href="#toc-setdash" aria-hidden="true">TOC</a></span></h3>
+
+<p><b><code>setdash <var>length</var></code></b> &nbsp;&nbsp;&nbsp;&mdash; <a href="#implicit-commands"><i>Can be implicit</i></a>
+</p>
+<p>Sets the dash pattern to be used by <a href="#cmd_005fstroke"><code>stroke</code></a>.
+</p>
+<p>Each call to <a href="#cmd_005fsetdash"><code>setdash</code></a> adds a length to the pattern, alternating
+between <em>on</em> and <em>off</em> portions of the stroke.
+</p>
+<p>After a call to <a href="#cmd_005fsetdash"><code>setdash</code></a>, <a href="#cmd_005fresetdash"><code>resetdash</code></a> is needed either to
+create a new pattern, or to discard the current one.
+</p>
+<p>See the documentation of the
+<a href="https://www.cairographics.org/manual/cairo-cairo-t.html#cairo-set-dash"><code>cairo_set_dash</code></a>
+function for more details.
+</p>
+<span id="cmd_005fsetdashoffset"></span><a name="setdashoffset"></a>
+<h3 class="section">4.43 <code>setdashoffset</code><span class="pull-right"><a class="anchor hidden-xs" href="#setdashoffset" aria-hidden="true">#</a> <a class="anchor hidden-xs"href="#toc-setdashoffset" aria-hidden="true">TOC</a></span></h3>
+
+<p><b><code>setdashoffset <var>offset</var></code></b>
+</p>
+<p>Set the offset into the dash pattern at which the stroke should start.
+</p>
+<p><a href="#cmd_005fsetdash"><code>setdash</code></a> must be called <em>before</em> <a href="#cmd_005fsetdashoffset"><code>setdashoffset</code></a>.
+</p>
+<p>See the documentation of the
+<a href="https://www.cairographics.org/manual/cairo-cairo-t.html#cairo-set-dash"><code>cairo_set_dash</code></a>
+function for more details.
+</p>
+<table class="cartouche" border="1"><tr><td>
+<p>The next animation shows the effect of <a href="#cmd_005fsetdashoffset"><code>setdashoffset</code></a> when its
+argument changes over time.
+</p>
+<pre class="verbatim">scalexy w h
+M 0.5 1
+curveto 0 0.5, 1 0.5, 0.5 0
+resetmatrix
+
+setdash 20 5 // 20 on, 5 off
+setdashoffset (t * 100)
+
+setlinewidth 20
+stroke
+</pre>
+</td></tr></table>
+
+<span id="cmd_005fsethsla"></span><a name="sethsla"></a>
+<h3 class="section">4.44 <code>sethsla</code><span class="pull-right"><a class="anchor hidden-xs" href="#sethsla" aria-hidden="true">#</a> <a class="anchor hidden-xs"href="#toc-sethsla" aria-hidden="true">TOC</a></span></h3>
+
+<p><b><code>sethsla <var>h</var> <var>s</var> <var>l</var> <var>a</var></code></b>
+</p>
+<p>Set the <a href="#current-pattern">current pattern</a> to a solid color, given the <em>hue</em>,
+<em>saturation</em>, and <em>lightness</em>, and <em>alpha</em> components.
+</p>
+<p>h is the <em>hue</em>, a value between <code>0</code> and <code>359</code>. Negative
+values are clamped to <code>0</code>, and values greater than <code>359</code> are
+interpreted as modulo 360.
+</p>
+<p>s (<em>saturation</em>), l (<em>lightness</em>), and a (<em>alpha</em>), are
+values between <code>0</code> and <code>1</code>.
+</p>
+<p>The conversion to RGB is implemented according to the
+<a href="https://en.wikipedia.org/wiki/HSL_and_HSV#HSL_to_RGB">formulae from
+Wikipedia</a>.
+</p>
+<span id="cmd_005fsetlinecap"></span><a name="setlinecap"></a>
+<h3 class="section">4.45 <code>setlinecap</code><span class="pull-right"><a class="anchor hidden-xs" href="#setlinecap" aria-hidden="true">#</a> <a class="anchor hidden-xs"href="#toc-setlinecap" aria-hidden="true">TOC</a></span></h3>
+
+<p><b><code>setlinecap <var>cap</var></code></b>
+</p>
+<p>Set the current line cap style, which determines the shape used to draw
+the end points of lines.
+</p>
+<p><var>cap</var> must be one of the following names:
+</p>
+<ul>
+<li> <code>butt</code>
+</li><li> <code>round</code>
+</li><li> <code>square</code>
+</li></ul>
+
+<p>It calls to
+<a href="https://www.cairographics.org/manual/cairo-cairo-t.html#cairo-set-line-cap"><code>cairo_set_line_cap</code></a>
+to set the line cap style.
+</p>
+<table class="cartouche" border="1"><tr><td>
+<p>This example draws 3 lines with the same length, each one with a
+different line cap style:
+</p>
+<pre class="verbatim">setlinewidth 40
+
+setlinecap butt
+setcolor tomato
+M 60 40 v 100 stroke
+
+setlinecap round
+setcolor seagreen
+M 120 40 v 100 stroke
+
+setlinecap square
+setcolor skyblue
+M 180 40 v 100 stroke
+
+M 20 40 H 220 m 0 100 H 20
+setcolor black@0.5
+setlinewidth 2
+stroke
+</pre>
+</td></tr></table>
+
+<span id="cmd_005fsetlinejoin"></span><a name="setlinejoin"></a>
+<h3 class="section">4.46 <code>setlinejoin</code><span class="pull-right"><a class="anchor hidden-xs" href="#setlinejoin" aria-hidden="true">#</a> <a class="anchor hidden-xs"href="#toc-setlinejoin" aria-hidden="true">TOC</a></span></h3>
+
+<p><b><code>setlinejoin <var>join</var></code></b>
+</p>
+<p>Sets the current line join style, which determines the shape used to
+join two line segments.
+</p>
+<p><var>join</var> must be one of the following names:
+</p>
+<ul>
+<li> <code>bevel</code>
+</li><li> <code>miter</code>
+</li><li> <code>round</code>
+</li></ul>
+
+<p>It calls to
+<a href="https://www.cairographics.org/manual/cairo-cairo-t.html#cairo-set-line-join"><code>cairo_set_line_join</code></a>
+to set the line join style.
+</p>
+<table class="cartouche" border="1"><tr><td>
+<p>This example draws 3 lines with the same length, each one with a
+different line join style:
+</p>
+<pre class="verbatim">setlinewidth 30
+
+setlinejoin bevel
+setcolor tomato
+M 70 20 l 50 50 50 -50 stroke
+
+setlinejoin miter
+setcolor seagreen
+M 70 90 l 50 50 50 -50 stroke
+
+setlinejoin round
+setcolor skyblue
+M 70 160 l 50 50 50 -50 stroke
+</pre>
+</td></tr></table>
+
+<span id="cmd_005fsetlinewidth"></span><a name="setlinewidth"></a>
+<h3 class="section">4.47 <code>setlinewidth</code><span class="pull-right"><a class="anchor hidden-xs" href="#setlinewidth" aria-hidden="true">#</a> <a class="anchor hidden-xs"href="#toc-setlinewidth" aria-hidden="true">TOC</a></span></h3>
+
+<p><b><code>setlinewidth <var>width</var></code></b>
+</p>
+<p>Set the line width for <a href="#cmd_005fstroke"><code>stroke</code></a>.
+</p>
+<p><var>width</var> is affected by the <a href="#transformation-matrix">transformation matrix</a>.
+</p>
+<p>To specify a width that is not affected by other transformations,
+<a href="#cmd_005fresetmatrix"><code>resetmatrix</code></a> can be used between <a href="#cmd_005fsave"><code>save</code></a> / <a href="#cmd_005frestore"><code>restore</code></a>:
+</p>
+<pre class="verbatim">save
+
+resetmatrix
+setlinewidth 1
+stroke
+
+// Restore matrix after stroke.
+restore
+</pre>
+<p>See the documentation of the
+<a href="https://www.cairographics.org/manual/cairo-cairo-t.html#cairo-set-line-width"><code>cairo_set_line_width</code></a>
+function for more details.
+</p>
+<span id="cmd_005fsetrgba"></span><a name="setrgba"></a>
+<h3 class="section">4.48 <code>setrgba</code><span class="pull-right"><a class="anchor hidden-xs" href="#setrgba" aria-hidden="true">#</a> <a class="anchor hidden-xs"href="#toc-setrgba" aria-hidden="true">TOC</a></span></h3>
+
+<p><b><code>setrgba <var>r</var> <var>g</var> <var>b</var> <var>a</var></code></b>
+</p>
+<p>Set the <a href="#current-pattern">current pattern</a> to a solid color, given the
+<em>red</em>, <em>green</em>, <em>blue</em>, and <em>alpha</em> components.
+</p>
+<p>All components are values between <code>0</code> and <code>1</code>. Values outside
+that range are clamped to it.
+</p>
+<span id="cmd_005fsetvar"></span><a name="setvar"></a>
+<h3 class="section">4.49 <code>setvar</code><span class="pull-right"><a class="anchor hidden-xs" href="#setvar" aria-hidden="true">#</a> <a class="anchor hidden-xs"href="#toc-setvar" aria-hidden="true">TOC</a></span></h3>
+
+<p><b><code>setvar <var>varname</var> <var>value</var></code></b>
+</p>
+<p>Set the variable <var>varname</var> to <var>value</var>.
+</p>
+<p>See the <a href="#User-Variables">User Variables</a> section above for more details.
+</p>
+<span id="cmd_005fstroke"></span><a name="stroke"></a>
+<h3 class="section">4.50 <code>stroke</code><span class="pull-right"><a class="anchor hidden-xs" href="#stroke" aria-hidden="true">#</a> <a class="anchor hidden-xs"href="#toc-stroke" aria-hidden="true">TOC</a></span></h3>
+
+<p><b><code>stroke</code></b>
+</p>
+<p>Strokes the current path according to the current line width, line join,
+line cap, and dash settings.
+</p>
+<p>The path is cleared after the operation, unless the <a href="#cmd_005fpreserve"><code>preserve</code></a>
+command is used before <a href="#cmd_005fstroke"><code>stroke</code></a>.
+</p>
+<p>See the documentation of the
+<a href="https://www.cairographics.org/manual/cairo-cairo-t.html#cairo-stroke"><code>cairo_stroke</code></a>
+function for more details.
+</p>
+<span id="cmd_005fS"></span><span id="cmd_005fs"></span><a name="S_002c-s"></a>
+<h3 class="section">4.51 <code>S</code>, <code>s</code><span class="pull-right"><a class="anchor hidden-xs" href="#S_002c-s" aria-hidden="true">#</a> <a class="anchor hidden-xs"href="#toc-S_002c-s" aria-hidden="true">TOC</a></span></h3>
+
+<p><b><code>S, s <var>x2</var> <var>y2</var> <var>x</var> <var>y</var></code></b> &nbsp;&nbsp;&nbsp;&mdash; <a href="#implicit-commands"><i>Can be implicit</i></a>
+</p>
+<p>Draw a smooth cubic Bézier curve from the <a href="#current-point">current point</a> to the <em>end
+point</em> specified by <var>x, y</var>. The <em>end control point</em> is specified by
+<var>x2, y2</var>.
+</p>
+<p>The <em>start control point</em> is the reflection of the <em>end
+control point</em> of the previous curve command about the <em>current
+point</em>.
+</p>
+<p>The behaviour is identical to the <code>S</code> command in <a href="https://developer.mozilla.org/en-US/docs/Web/SVG/Reference/Element/path">SVG&rsquo;s <code>&lt;path&gt;</code></a>. For more
+details, see <a href="https://developer.mozilla.org/en-US/docs/Web/SVG/Reference/Attribute/d#cubic_b%C3%A9zier_curve">Cubic Bézier Curve on MDN</a>, and the <a href="https://developer.mozilla.org/en-US/docs/Web/SVG/Tutorials/SVG_from_scratch/Paths#curve_commands">Curve Commands section of the Paths tutorial on MDN</a>.
+</p>
+<p><a href="#cmd_005fs"><code>s</code></a> is like <a href="#cmd_005fS"><code>S</code></a>, but the coordinates are relative to the <a href="#current-point">current point</a>.
+</p>
+<table class="cartouche" border="1"><tr><td>
+<div class="example">
+<pre class="example">M 20 120
+
+c 25 -50, 25 50, 50 0
+
+repeat 3 {
+    s 20 50, 50 0
+}
+
+stroke
+</pre></div>
+
+</td></tr></table>
+
+<span id="cmd_005ftranslate"></span><a name="translate"></a>
+<h3 class="section">4.52 <code>translate</code><span class="pull-right"><a class="anchor hidden-xs" href="#translate" aria-hidden="true">#</a> <a class="anchor hidden-xs"href="#toc-translate" aria-hidden="true">TOC</a></span></h3>
+
+<p><b><code>translate <var>tx</var> <var>ty</var></code></b>
+</p>
+<p>Modifies the current <a href="#transformation-matrix">transformation matrix</a> by
+translating the user-space origin by <var>tx, ty</var>.
+</p>
+<p>See the documentation of the
+<a href="https://www.cairographics.org/manual/cairo-Transformations.html#cairo-translate"><code>cairo_translate</code></a>
+function for more details.
+</p>
+<span id="cmd_005fT"></span><span id="cmd_005ft"></span><a name="T_002c-t"></a>
+<h3 class="section">4.53 <code>T</code>, <code>t</code><span class="pull-right"><a class="anchor hidden-xs" href="#T_002c-t" aria-hidden="true">#</a> <a class="anchor hidden-xs"href="#toc-T_002c-t" aria-hidden="true">TOC</a></span></h3>
+
+<p><b><code>T, t <var>x</var> <var>y</var></code></b> &nbsp;&nbsp;&nbsp;&mdash; <a href="#implicit-commands"><i>Can be implicit</i></a>
+</p>
+<p>Draw a smooth quadratic Bézier curve from the <a href="#current-point">current point</a> to the
+<em>end point</em> specified by <var>x, y</var>.
+</p>
+<p>The <em>control point</em> is the reflection of the <em>control point</em>
+of the previous curve command about the <em>current point</em>.
+</p>
+<p>The behaviour is identical to the <code>T</code> command in <a href="https://developer.mozilla.org/en-US/docs/Web/SVG/Reference/Element/path">SVG&rsquo;s <code>&lt;path&gt;</code></a>. For more
+details, see <a href="https://developer.mozilla.org/en-US/docs/Web/SVG/Reference/Attribute/d#quadratic_b%C3%A9zier_curve">Quadratic Bézier curve on MDN</a>, and the <a href="https://developer.mozilla.org/en-US/docs/Web/SVG/Tutorials/SVG_from_scratch/Paths#curve_commands">Curve Commands section of the Paths tutorial on MDN</a>.
+</p>
+<p><a href="#cmd_005ft"><code>t</code></a> is like <a href="#cmd_005fT"><code>T</code></a>, but the coordinates are relative to the
+<a href="#current-point">current point</a>.
+</p>
+<table class="cartouche" border="1"><tr><td>
+<div class="example">
+<pre class="example">M 20 120
+
+q 10 -20, 20 0
+
+repeat 9 {
+    t 20 0
+}
+
+stroke
+</pre></div>
+
+</td></tr></table>
+
+<span id="cmd_005fV"></span><span id="cmd_005fv"></span><a name="V_002c-v"></a>
+<h3 class="section">4.54 <code>V</code>, <code>v</code><span class="pull-right"><a class="anchor hidden-xs" href="#V_002c-v" aria-hidden="true">#</a> <a class="anchor hidden-xs"href="#toc-V_002c-v" aria-hidden="true">TOC</a></span></h3>
+
+<p><b><code>V, v <var>y</var></code></b> &nbsp;&nbsp;&nbsp;&mdash; <a href="#implicit-commands"><i>Can be implicit</i></a>
+</p>
+<p>Draw a vertical line from the <a href="#current-point">current point</a> to y.
+</p>
+<p>The coordinate for <a href="#cmd_005fV"><code>V</code></a> is absolute, and for <a href="#cmd_005fv"><code>v</code></a> it is relative
+to the <a href="#current-point">current point</a>.
+</p>
+
+      <p style="font-size: small;">
+        This document was generated using <a href="http://www.gnu.org/software/texinfo/"><em>makeinfo</em></a>.
+      </p>
+    </div>
+  </body>
+</html>

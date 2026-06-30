@@ -1,0 +1,14 @@
+prefix=/home/topeet/Project/项目2/install/ffmpeg
+exec_prefix=${prefix}
+libdir=/home/topeet/Project/项目2/install/ffmpeg/lib
+includedir=/home/topeet/Project/项目2/install/ffmpeg/include
+
+Name: libavutil
+Description: FFmpeg utility library
+Version: 60.23.100
+Requires: 
+Requires.private: 
+Conflicts:
+Libs: -L${libdir}  -lavutil 
+Libs.private: -lm -latomic -pthread
+Cflags: -I${includedir}

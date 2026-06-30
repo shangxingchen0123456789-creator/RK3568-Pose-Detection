@@ -1,0 +1,14 @@
+prefix=/home/topeet/Project/项目2/install/ffmpeg
+exec_prefix=${prefix}
+libdir=/home/topeet/Project/项目2/install/ffmpeg/lib
+includedir=/home/topeet/Project/项目2/install/ffmpeg/include
+
+Name: libswresample
+Description: FFmpeg audio resampling library
+Version: 6.2.100
+Requires: 
+Requires.private: libavutil >= 60.23.100
+Conflicts:
+Libs: -L${libdir}  -lswresample 
+Libs.private: -lm -latomic
+Cflags: -I${includedir}
